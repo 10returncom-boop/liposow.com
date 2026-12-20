@@ -59,6 +59,10 @@
   <url><loc>https://liposow.com/tech-power.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://liposow.com/tech-sensors.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://liposow.com/tech-starter.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://liposow.com/services.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://liposow.com/tech-uav-cards.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://liposow.com/tech-uav-types.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://liposow.com/tech-uav-usecase.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://liposow.com/tech-variable.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://liposow.com/tech.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://liposow.com/terms.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -86,4 +90,7 @@
   <url><loc>https://liposow.com/casestudy/articles/common-courses.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
   <url><loc>https://liposow.com/casestudy/articles/farm-missions.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
   <url><loc>https://liposow.com/casestudy/articles/career-path.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://liposow.com/certificates.html</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://liposow.com/subjects.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://liposow.com/simulator.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>術科科目模擬器：線上練飛與 DJI RC-N3 連接設定｜農翔誌 LipoSow</title>
+<meta name="description" content="用瀏覽器就能練無人機術科九個科目：Sean Drone 模擬器操作、每次 20 分鐘的練法、鍵盤／手機／實體遙控器三種接法，以及 DJI RC-N3 連接電腦的完整步驟與常見卡點。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://liposow.com/simulator.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="農翔誌 LipoSow">
+<meta property="og:title" content="術科科目模擬器：線上練飛與 DJI RC-N3 連接設定">
+<meta property="og:description" content="瀏覽器就能練術科九科目，含鍵盤／手機／實體遙控器三種接法與 DJI RC-N3 設定。">
+<meta property="og:locale" content="zh_TW">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%231E5A44'/%3E%3Cpath d='M9 22h22' stroke='%23E5EFE9' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='9.5' cy='18.5' r='3.6' fill='none' stroke='%23E5EFE9' stroke-width='2.2'/%3E%3Ccircle cx='9.5' cy='25.5' r='3.6' fill='none' stroke='%23E5EFE9' stroke-width='2.2'/%3E%3Ccircle cx='30.5' cy='18.5' r='3.6' fill='none' stroke='%23E5EFE9' stroke-width='2.2'/%3E%3Ccircle cx='30.5' cy='25.5' r='3.6' fill='none' stroke='%23E5EFE9' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css?v=20261220a">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+TC:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "農翔誌 LipoSow", "url": "https://liposow.com", "inLanguage": "zh-Hant", "publisher": {"@type": "Organization", "name": "農翔誌", "url": "https://liposow.com"}, "headline": "術科科目模擬器：線上練飛與 DJI RC-N3 連接設定", "author": {"@type": "Person", "name": "陳信旭"}, "dateModified": "2026-12-14", "mainEntityOfPage": "https://liposow.com/simulator.html"}</script>
+</head>
+<body>
+<header class="site-header" id="siteHeader">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#1E5A44"/><path d="M9 22h22" stroke="#E5EFE9" stroke-width="2.4" stroke-linecap="round"/><circle cx="9.5" cy="19" r="3.4" fill="none" stroke="#E5EFE9" stroke-width="2"/><circle cx="9.5" cy="25" r="3.4" fill="none" stroke="#E5EFE9" stroke-width="2"/><circle cx="30.5" cy="19" r="3.4" fill="none" stroke="#E5EFE9" stroke-width="2"/><circle cx="30.5" cy="25" r="3.4" fill="none" stroke="#E5EFE9" stroke-width="2"/></svg><span class="bt"><b>農翔誌 LipoSow</b></span></a>
+    <nav class="main-nav" id="mainNav" aria-label="主要導覽"><div class="nav-item" id="nv-tech"><a href="tech.html">無人機技術<span class="caret">▾</span></a><div class="mega"><div class="mcol"><span>硬體設備</span><a href="tech-uav-cards.html">無人機基本知識</a><a href="tech-uav-types.html">無人機種類</a><a href="tech-uav-usecase.html">無人機用途區別</a><a href="tech-drones.html">農用無人機機型怎麼選</a><a href="tech-starter.html">無人機技術怎麼入門</a><a href="tech-power.html">電池與動力系統</a><a href="tech-nav.html">定位、避障與導航</a></div><div class="mcol"><span>感測與影像</span><a href="tech-sensors.html">多光譜、熱影像拍攝</a><a href="tech-ai.html">AI 辨識病蟲與缺肥</a><a href="tech-cloud.html">雲端資料處理</a></div><div class="mcol"><span>自動飛行</span><a href="tech-autopilot.html">自動航線與任務規劃</a><a href="tech-variable.html">變量施作與處方圖</a><a href="tech-fleet.html">機隊與自動機巢</a></div></div></div><div class="nav-item" id="nv-agri"><a href="agri.html">農業產業鏈<span class="caret">▾</span></a><div class="mega"><div class="mcol"><span>種植前</span><a href="agri-pre.html">田區勘測與面積量測</a><a href="agri-soil.html">土壤分區與種植規劃</a><a href="agri-slope.html">山坡地風險評估</a></div><div class="mcol"><span>種植管理中</span><a href="agri-monitor.html">作物生長與逆境監測</a><a href="agri-spray.html">植保噴灑與飄移防護</a><a href="agri-sow.html">播種、撒肥與粒劑</a><a href="agri-assist.html">驅鳥、授粉與山區運補</a></div><div class="mcol"><span>收成後與下游</span><a href="agri-post.html">產量預估與採收研判</a><a href="agri-disaster.html">災害勘災與損失評估</a><a href="agri-trace.html">農地履歷與品牌行銷</a></div><div class="mcol"><span>服務生態系</span><a href="agri-service.html">飛防與測繪服務隊</a><a href="agri-chain.html">機具維修供應鏈</a></div></div></div><div class="nav-item" id="nv-life"><a href="life.html">無人機與生活<span class="caret">▾</span></a><div class="mega"><div class="mcol"><span>休閒空拍</span><a href="life-record.html">旅行、風景空拍</a><a href="life-event.html">活動與婚禮紀錄</a></div><div class="mcol"><span>生活服務</span><a href="life-deliver.html">山區、偏鄉配送</a><a href="life-patrol.html">巡邏、搜救與勘查</a></div><div class="mcol"><span>檢查與維運</span><a href="life-inspect.html">屋頂、外牆與太陽能巡檢</a><a href="life-site.html">工地進度紀錄</a></div><div class="mcol"><span>玩樂與學習</span><a href="life-starter.html">新手空拍入門</a><a href="life-race.html">競速與花式飛行</a><a href="life-edu.html">親子科普課程</a></div></div></div><div class="nav-item" id="nv-reg"><a href="reg.html">法規安全成本<span class="caret">▾</span></a><div class="mega"><div class="mcol"><span>法規規範</span><a href="reg-law.html">機體登記與飛手證照</a><a href="reg-no-fly.html">禁飛區與申請</a><a href="reg-env.html">噴藥的環境責任</a></div><div class="mcol"><span>作業安全</span><a href="reg-weather.html">天氣條件判斷</a><a href="reg-obstacle.html">避障與緊急處置</a><a href="reg-drift.html">藥劑飄移與鄰田爭議</a></div><div class="mcol"><span>成本與經營</span><a href="reg-cost.html">投入與維持成本</a><a href="reg-model.html">自購、合作社、外包</a></div></div></div><div class="nav-item" id="nv-future"><a href="future.html">未來永續<span class="caret">▾</span></a><div class="mega"><div class="mcol"><span>發展趨勢</span><a href="future-tech.html">技術與產業升級</a><a href="future-auto.html">全自動機場與機隊</a><a href="future-ai.html">AI 農業決策</a></div><div class="mcol"><span>永續農業</span><a href="future-sustain.html">減藥減水減碳</a><a href="future-organic.html">有機與坡地保育</a></div></div></div><div class="nav-item" id="nv-resources"><a href="resources.html">案例資源<span class="caret">▾</span></a><div class="mega"><div class="mcol"><span>實務案例</span><a href="resources-case.html">台灣農業案例</a><a href="resources-oversea.html">國外大型農場做法</a></div><div class="mcol"><span>工具與資源</span><a href="resources-tools.html">田間作業檢核表</a><a href="resources-training.html">飛手培訓資源</a><a href="resources-terms.html">名詞對照表</a></div><div class="mcol"><span>站內索引</span><a href="sitemap.html">知識庫目錄</a></div></div></div><div class="nav-item" id="nv-blog"><a href="blog/index.html">翔農氏Blog</a></div><div class="nav-item" id="nv-cert"><a href="certificates.html">證照專區</a></div><div class="nav-item" id="nv-service"><a href="services.html">服務項目</a></div></nav>
+        <div class="search-wrap">
+      <input class="search-input" type="search" placeholder="搜尋全站…" autocomplete="off" aria-label="全站搜尋">
+      <div class="search-results" hidden></div>
+    </div>
+<a class="header-cta" href="contact.html">聯絡我們</a>
+    <button class="hamburger" id="hamburger" aria-label="開啟選單" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="header-spacer"></div>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="d-head"><span class="serif" style="font-weight:800">農翔誌</span><button class="d-close" data-close aria-label="關閉">×</button></div>
+    <ul class="dl"><li><a href="certificates.html">證照專區</a><ul class="sub"><li><a href="certificates.html">考照升階流程與學科</a></li><li><a href="subjects.html">術科科目拆解</a></li><li><a href="simulator.html">術科科目模擬器</a></li></ul></li><li><a href="tech.html">無人機技術</a><ul class="sub"><li><a href="tech-uav-cards.html">無人機基本知識</a></li><li><a href="tech-uav-types.html">無人機種類</a></li><li><a href="tech-uav-usecase.html">無人機用途區別</a></li><li><a href="tech-drones.html">農用無人機機型怎麼選</a></li><li><a href="tech-power.html">電池與動力系統</a></li><li><a href="tech-nav.html">定位、避障與導航</a></li></ul></li><li><a href="agri.html">農業產業鏈</a><ul class="sub"><li><a href="agri-pre.html">田區勘測與面積量測</a></li><li><a href="agri-spray.html">植保噴灑與飄移防護</a></li></ul></li><li><a href="reg.html">法規安全成本</a><ul class="sub"><li><a href="reg-law.html">機體登記與飛手證照</a></li><li><a href="reg-no-fly.html">禁飛區與申請</a></li></ul></li><li><a href="resources.html">案例資源</a><ul class="sub"><li><a href="resources-tools.html">田間作業檢核表</a></li><li><a href="resources-training.html">飛手培訓資源</a></li><li><a href="resources-terms.html">名詞對照表</a></li></ul></li><li><a href="about.html">關於我們</a></li><li><a href="contact.html">聯絡我們</a></li><li><a href="sitemap.html">知識庫目錄</a></li><li><a href="services.html">服務項目</a></li></ul>
+  </div>
+</div><main><div class="wrap page"><aside class="sidebar">
+  <div class="side-head"><span class="bar"></span>證照專區 · 本頁章節</div>
+  <ul class="side-list"><li class="here"><a class="side-top" href="#sim">Sean Drone 模擬器</a></li><li><a class="side-top" href="#drills">九科目練法</a></li><li><a class="side-top" href="#keys">快捷鍵與操作方式</a></li><li><a class="side-top" href="#rcn3">DJI RC-N3 設定</a></li></ul>
+  <div class="side-head" style="margin-top:18px"><span class="bar"></span>證照專區</div>
+  <ul class="side-list"><li><a class="side-top" href="certificates.html">考照升階流程與學科</a></li><li><a class="side-top" href="subjects.html">術科科目拆解</a></li><li><a class="side-top" href="resources-tools.html">田間作業檢核表</a></li></ul>
+</aside><div class="content"><nav class="breadcrumb"><a href="index.html">首頁</a><span class="sep">›</span><a href="certificates.html">證照專區</a><span class="sep">›</span><span>術科科目模擬器</span></nav><span class="eyebrow">證照專區 · R05 術科模擬器</span>
+  <h1>術科科目模擬器：先把九個科目飛熟，再上真機</h1>
+  <div class="article-meta"><span>作者：陳信旭</span><span>分類：證照專區</span><span>更新：2026-12-14</span><span class="chip">#模擬器</span><span class="chip sky">#RC-N3</span><span class="chip">#練手感</span></div>
+  <p class="lead">真機練一次的代價是電池、場地、教練時間；模擬器練十次的代價是零。這頁把「開瀏覽器就能練的術科模擬器」與「用自己手上的 DJI RC-N3 練手感」整理在一起——因為監評看的是你的手，不是你的滑鼠。</p>
+  <nav class="toc" aria-label="本文目錄"><b>本頁目錄</b><ol><li><a href="#sim">Sean Drone 線上模擬器</a></li><li><a href="#drills">九個科目怎麼練</a></li><li><a href="#keys">快捷鍵與三種操作方式</a></li><li><a href="#rcn3">DJI RC-N3 連接設定</a></li></ol></nav>
+  <article class="article-body"><h2 id="sim">Sean Drone 線上模擬器</h2>
+<p>不用安裝、開瀏覽器就能飛。<strong>drone.sean.cat/simulator</strong> 由 Sean Wei 製作，考場按台灣民航局術科場地比例建：H 起降點、P1–P7 角錐、P4 交會點。右側可切證照級別（全部／I2／I／G1／G2／G3／換證），左側是科目清單，可以單練一科，也能整趟連著飛。</p>
+<img src="assets/img/simulator-seandrone.jpg" alt="Sean Drone 無人機術科模擬器介面：考場 H 起降點與 P1–P7 角錐，右側科目清單含飛行前檢查、設定飛行任務、四面停懸、8 字水平圓、精準循跡矩形航線、任務航線投擲、降回 H、緊急處置口試、飛行後檢查" style="display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)">
+<p class="muted" style="font-size:.82rem">畫面即考場配置：紅圈是 8 字水平圓的左右兩個圓、P4 為交會點、白色 H 是起降點。練的時候把視角切「考生視角」，跟考場站位的視線一致。</p>
+<div class="cta-row" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0">
+  <a class="btn btn-primary" href="https://drone.sean.cat/simulator" target="_blank" rel="noopener">開啟 Sean Drone 模擬器 →</a>
+  <a class="btn btn-ghost" href="https://drone.sean.cat" target="_blank" rel="noopener">同站的「無人機考照指南」→</a>
+</div>
+<p>建議 Chrome／Edge，按 <strong>F</strong> 全螢幕、戴耳機聽槳聲判斷轉速。第一次進去先看「系統教學」，按 <strong>?</strong> 可叫出快速鍵。</p>
+<h3>證照科目對照（模擬器 ↔ 本站科目拆解）</h3>
+<ul><li>1. 飛行前檢查（系統知識填答、360 度檢查）</li><li>2. 設定飛行任務（航點、歸航點、地理圍欄）</li><li>3. 四面停懸</li><li>4. 8 字水平圓</li><li>5. 精準循跡矩形航線</li><li>6. 任務航線投擲（G2 用，飛到點按 <strong>G</strong> 投擲）</li><li>7. 降回 H</li><li>8. 緊急處置口試</li><li>9. 飛行後檢查</li></ul>
+<p>除了證照這九科，另有「專項訓練」與「趣味挑戰」：連續起降、射氣球、平移矩形、8 字闖關、對準角錐繞圈、小五邊。手感不熟時先玩這幾關，壓力小很多。</p>
+<h3>建議練法（每次 20 分鐘）</h3>
+<ul><li><strong>熱身 5 分鐘</strong>：單科「四面停懸」，只練機頭轉向時的高度維持</li><li><strong>主課 10 分鐘</strong>：當天要練的那一科，重複 3 輪，每輪看一次軌跡</li><li><strong>收尾 5 分鐘</strong>：整趟連著飛，模擬考試節奏與體力消耗</li><li>練完把失敗原因寫進自己的飛行紀錄（模擬架次也算，手感是有記憶的）</li></ul>
+<p>左右手不對稱的人，記得在設定裡改「日本手／美國手」，預設是美國手。</p>
+
+<h2 id="drills">九個科目在模擬器裡怎麼練</h2>
+<p>模擬器的好處是可以「只練一科」——把最會失分的那一科拆開來反覆飛，比整套飛十次有效。下列數字與真考場一致（1–2 公尺高度、停懸 5 秒、±2 公尺偏移、直徑 2 公尺降落圈）。</p>
+<div class="tablewrap"><table>
+<thead><tr><th>科目</th><th>模擬器裡怎麼設定</th><th>練到什麼程度算過關</th></tr></thead>
+<tbody>
+<tr><td>四面停懸</td><td>單科模式，開「考生視角」，輔助只留打桿位置</td><td>四面向各停 5 秒不掉高、不飄超過半個機身</td></tr>
+<tr><td>8 字水平圓</td><td>單科模式，視角拉到能同時看到左右兩圓</td><td>連飛 3 輪都維持在 ±2 公尺帶內，不出角錐連線</td></tr>
+<tr><td>精準循跡矩形航線</td><td>單科模式＋顯示航點圈</td><td>每個航點都壓在圈心，速度不忽快忽慢</td></tr>
+<tr><td>任務航線投擲</td><td>級別切 G2、載入投擲任務，酬載選「投擲」</td><td>到點、停穩再按 <strong>G</strong> 投擲，不邊飛邊投</td></tr>
+<tr><td>緊急處置（口試）</td><td>把模擬器題目當題庫，自己講出處置順序</td><td>每題都能講出「終止任務、穩定機身 → 分類處置 → 24 小時通報」</td></tr>
+</tbody></table></div>
+<p>風況可以自己開：設定裡有 0–5 級風向與陣風。考試當天若預報 4 級以上，就開 4 級練，先習慣被吹走的感覺。科目定義與口誦流程看 <a href="subjects.html">術科科目拆解</a>。</p>
+
+<h2 id="keys">怎麼操作：鍵盤、手機、實體遙控器三種</h2>
+<p>同一個網頁，可以只用鍵盤飛、把「手機當遙控器」飛、或接實體遙控器／遊戲手把。三種方式手感和考試都不一樣，先選一種練到熟。</p>
+<div class="tablewrap"><table>
+<thead><tr><th>操作方式</th><th>怎麼接</th><th>適合誰</th></tr></thead>
+<tbody>
+<tr><td>鍵盤＋滑鼠</td><td>點畫面即可。空白鍵開引擎，左手 <strong>W／A／S／D</strong> 升降與轉頭，右手方向鍵或滑鼠控前後左右</td><td>零成本、隨處可練；但只有美國手分工，練不到真手感</td></tr>
+<tr><td>手機當遙控器</td><td>電腦開模擬器 → 手機掃畫面 QR code（或輸入配對碼）→ 手機打橫就是搖桿</td><td>有手機就出門在外能練，支援日本手</td></tr>
+<tr><td>實體遙控器／遊戲手把</td><td>插 USB 後動一下搖桿，按「掃描裝置」選它；可校正搖桿與綁按鍵</td><td>要練真手感的人（RC-N3 走這條，見下一節）</td></tr>
+</tbody></table></div>
+<h3>常用快速鍵</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>鍵</th><th>功能</th></tr></thead>
+<tbody>
+<tr><td>Space</td><td>開引擎（連按兩下不放＝該方向推到底）</td></tr>
+<tr><td>R</td><td>重來這一趟</td></tr>
+<tr><td>T</td><td>立即結束</td></tr>
+<tr><td>L ／ O</td><td>換科目 ／ 開設定</td></tr>
+<tr><td>F ／ V</td><td>全螢幕 ／ 換視角</td></tr>
+<tr><td>G</td><td>G2 任務模式：開始任務、任務中投擲或噴灑</td></tr>
+<tr><td>Esc ／ ?</td><td>暫停 ／ 快速鍵說明</td></tr>
+</tbody></table></div>
+<div class="callout"><span class="ct">電池額度（免費版）</span>訪客每小時可飛 5 分鐘，用 Google 登入後 10 分鐘；電池用完期間仍可練「四面停懸」。同一網路多台裝置共用免登入額度，補習班上課可請教練登記教室網路或購買班級序號。<strong>短時高頻</strong>比一次飛到沒電有效：5 分鐘專攻一科、休息時看軌跡覆盤。</div>
+
+<h2 id="rcn3">用 DJI RC-N3 遙控器練手感</h2>
+<p>RC-N3 是 DJI Mini／Mavic 系列搭配的「無螢幕」遙控器：兩支搖桿、電源鍵、飛行模式與返航鍵，手機夾在上方當圖傳螢幕。它的手感與考場上多數考生用的機型接近，所以很多人想拿它接電腦練。</p>
+<img src="assets/img/dji-rc-n3.jpg" alt="DJI RC-N3 遙控器正面：左右兩支搖桿、中央 DJI 標誌、下方電源鍵與飛行模式鍵、四顆電量指示燈" style="display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)">
+<p class="muted" style="font-size:.82rem">RC-N3 正面：左鍵（短按查電量、長按開關機）、右側飛行模式與返航鍵、中央四顆電量燈。搖桿可拆收，練模擬器時裝回並鎖緊。</p>
+<h3>先講清楚：官方不支援、模擬器也沒列它</h3>
+<ul><li>DJI 官方回覆明確：<strong>RC-N3 不支援飛行模擬器</strong>，出廠不是設計成 PC 遊戲控制器</li><li>模擬器官方的「能接哪些遙控器」清單列的是 <strong>DJI Phantom 4、Mavic Pro、RC-N1</strong> 等，<strong>沒有 RC-N3</strong>——插上電腦不會出現在裝置清單</li><li>社群做法：先裝官方 DJI Assistant 2 取得 USB 驅動，再用第三方轉接工具把它變成「虛擬遊戲手把」，模擬器就會把它當成 Xbox／PS 手把讀</li><li>轉接工具多為社群專案，<strong>風險自負</strong>：只從官方與可信任來源下載，不要安裝來路不明的 exe</li><li>最省事的替代：<strong>手機當遙控器</strong>（打橫就有兩支搖桿），或直接接一支 Xbox／PS 手把，同樣練得到實體搖桿手感</li></ul>
+<h3>安裝步驟（Windows）</h3>
+<p>核心觀念：<strong>DJI Assistant 2 會順便裝上「DJI USB VCOM」驅動</strong>，有了這個驅動，轉接工具才讀得到 RC-N3 的搖桿資料。所以順序一定是「先裝 DJI Assistant 2，再談模擬器」。</p>
+<ol><li><strong>下載 DJI Assistant 2（消費機系列）</strong>：DJI 官方下載中心 <a href="https://www.dji.com/tw/downloads" target="_blank" rel="noopener">dji.com/tw/downloads</a> → 左側「軟體與驅動」→「DJI Assistant 2（消費機系列）」→ 切 <strong>Windows</strong> 分頁 → 下載 <strong>.exe</strong></li><li><strong>安裝</strong>：一路下一步。過程會一併裝 USB 驅動；Windows 跳出驅動安裝提示時選「安裝」</li><li><strong>遙控器開機</strong>：短按電源鍵查電量 → <strong>長按</strong>開機（四顆燈亮、嗶一聲）</li><li><strong>接線</strong>：用 <strong>USB-C 資料線</strong>（不是只能充電的線）把 RC-N3 接電腦，開 DJI Assistant 2 確認認得到遙控器、必要時先更新韌體</li><li><strong>確認驅動</strong>：開「裝置管理員」→ 連接埠（COM 與 LPT）底下應出現 <strong>DJI USB VCOM For Protocol</strong>；沒有就重插或重裝 Assistant 2</li><li><strong>轉成遊戲手把</strong>：用社群轉接工具（Python 腳本，或 Zadig 把介面換成 WinUSB）把搖桿訊號轉成虛擬 Xbox 控制器。Zadig 的關鍵是選 <strong>BULK Interface (Interface 0)</strong>、驅動改 <strong>WinUSB</strong>，別選到 MTP</li><li><strong>在模擬器裡認它</strong>：插好後<strong>動一下搖桿</strong> → 按「掃描裝置」→ 從清單選新出現的手把 → 進「校正搖桿」把兩支桿推滿一圈、每個開關撥一輪</li></ol>
+<img src="assets/img/dji-downloads.jpg" alt="DJI 下載中心頁面：左側選單的 DJI Assistant 2（消費機系列），右側 Windows 分頁與下載按鈕" style="display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);margin-top:6px">
+<p class="muted" style="font-size:.82rem">官方下載中心路徑：軟體與驅動 → DJI Assistant 2（消費機系列）→ Windows → 選 .exe。頁面版本號會更新，認「消費機系列（Consumer Drones Series）」這一個就對，別抓成 Enterprise 或 Ronin 版。</p>
+<div class="callout"><span class="ct">常見卡點</span>①插了沒反應 → 換一條能傳資料的 Type-C 線，並確認遙控器已「長按」開機。②裝置管理員有 VCOM 但模擬器認不到 → 驅動 OK、轉接工具沒生效，回頭檢查 WinUSB 或腳本是否以系統管理員執行。③更新韌體後突然失效 → 韌體換版，轉接工具要重裝。④接上了但打桿方向相反 → 在模擬器「校正搖桿／設定按鍵」裡把通道反向，不要改遙控器本身。⑤只想練科目流程 → 直接用鍵盤，順序不要顛倒：<strong>流程靠模擬器，手感靠實機</strong>。</div>
+
+<h2>延伸閱讀</h2>
+<ul><li><a href="subjects.html">術科科目拆解</a>：七科目動作要領、G1／G2／G3 分組與緊急程序口試</li><li><a href="certificates.html">證照專區</a>：升階流程、重量分流表與學科重點</li><li><a href="resources-tools.html">田間作業檢核表</a>：飛行前 30 項檢查</li></ul>
+</article>
+  <div class="author-box"><span class="av">陳</span><div><b>陳信旭</b><span class="role">法規與安全編輯</span><p>長期整理台灣無人機法規與考照資訊，協助讀者在不違規的前提下安全作業，並提醒讀者以主管機關現行公告為準。</p></div></div>
+  <div class="prevnext"><a class="prev" href="subjects.html"><span class="dir">← 上一篇</span><b>術科科目拆解</b></a><a class="next" href="certificates.html"><span class="dir">回專區 →</span><b>考照升階流程與學科</b></a></div></div></div></main><footer class="site-footer">
+  <div class="footer-in">
+    <div class="footer-brand">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#2E7A58"/><path d="M9 22h22" stroke="#E5EFE9" stroke-width="2.4" stroke-linecap="round"/><circle cx="9.5" cy="19" r="3.4" fill="none" stroke="#E5EFE9" stroke-width="2"/><circle cx="9.5" cy="25" r="3.4" fill="none" stroke="#E5EFE9" stroke-width="2"/><circle cx="30.5" cy="19" r="3.4" fill="none" stroke="#E5EFE9" stroke-width="2"/><circle cx="30.5" cy="25" r="3.4" fill="none" stroke="#E5EFE9" stroke-width="2"/></svg>
+      <p>從田間到天空的繁體中文知識庫，專注農用無人機技術、農業產業鏈與日常應用。內容標示作者與更新日期，以可查證的公開資料為基礎，持續提升 E-E-A-T 可信度。</p>
+    </div>
+    <div><h4>認識本站</h4><ul>
+      <li><a href="about.html">關於我們</a></li>
+
+      <li><a href="services.html">服務項目</a></li>
+      <li><a href="contact.html">聯絡我們</a></li>
+      <li><a href="sitemap.html">知識庫目錄</a></li>
+    </ul></div>
+    <div><h4>重要文件</h4><ul>
+      <li><a href="privacy.html">隱私政策</a></li>
+      <li><a href="disclaimer.html">免責聲明</a></li>
+      <li><a href="terms.html">使用條款</a></li>
+    </ul></div>
+    <div><h4>六大支柱</h4><ul>
+      <li><a href="tech.html">無人機技術</a></li>
+      <li><a href="agri.html">農業產業鏈</a></li>
+      <li><a href="life.html">無人機與生活</a></li>
+      <li><a href="reg.html">法規安全成本</a></li>
+      <li><a href="future.html">未來永續</a></li>
+      <li><a href="resources.html">案例資源</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="yr">2026</span> 農翔誌 LipoSow · 知識整理僅供參考，作業前請遵循主管機關法規</span>
+  </div>
+</footer>
+<script src="assets/js/lead.js?v=20261220a"></script>
+<script src="assets/js/site.js?v=20261214a"></script>
+<script>
+/* side-scroll-js：側欄點選後精準定位（避開 fixed header）並同步高亮 */
+(function(){
+  var H=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h'))||78;
+  var links=[].slice.call(document.querySelectorAll('.sidebar .side-list a[href^="#"]'));
+  var map=[];
+  links.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el)map.push({a:a,el:el,li:a.parentNode});});
+  function setActive(el){map.forEach(function(o){o.li.classList.toggle('here',o.el===el);});}
+  map.forEach(function(o){
+    o.a.addEventListener('click',function(e){
+      e.preventDefault();
+      var y=o.el.getBoundingClientRect().top+window.pageYOffset-H-20;
+      window.scrollTo({top:(y<0?0:y),behavior:'smooth'});
+      if(history.replaceState){history.replaceState(null,'',o.a.getAttribute('href'));}
+      setActive(o.el);
+      o.el.setAttribute('tabindex','-1');
+      setTimeout(function(){try{o.el.focus({preventScroll:true});}catch(err){}},420);
+    });
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)setActive(en.target);});},{rootMargin:'-25% 0px -65% 0px'});
+    map.forEach(function(o){io.observe(o.el);});
+  }
+})();
+</script>
+</body>
+</html>
