@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="1200" height="860" role="img" aria-label="農用無人機動力系統：遙控器到螺旋槳的訊號鏈、馬達型號與KV值、電變作用">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7E9288"/></marker></defs>
+<rect width="1200" height="860" rx="20" fill="#FFFFFF"/>
+<rect x="1" y="1" width="1198" height="858" rx="19" fill="none" stroke="#D7E2DA" stroke-width="2"/>
+<text x="48" y="64" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="34" font-weight="800" fill="#12382A">動力系統：一條訊號走到螺旋槳</text>
+<text x="48" y="100" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" fill="#5A6B61">飛控下指令 → 電變供電兼調速 → 馬達轉 → 槳把轉速變成推力。四軸就是四組「電變＋馬達＋槳」。</text>
+<line x1="48" y1="120" x2="1152" y2="120" stroke="#D7E2DA" stroke-width="2"/>
+<text x="48" y="164" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="21" font-weight="800" fill="#12382A">① 訊號怎麼走：遙控器 → 接收機 → 飛控 → 電變 → 馬達 → 槳</text>
+<rect x="48" y="190" width="120" height="72" rx="12" fill="#EEF2F5" stroke="#C3D3DE" stroke-width="1.8"/><text x="108.0" y="224.3" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="800" fill="#12382A">遙控器</text><text x="108.0" y="244.3" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="12" fill="#5A6B61">你的手</text>
+<rect x="206" y="190" width="120" height="72" rx="12" fill="#EEF2F5" stroke="#C3D3DE" stroke-width="1.8"/><text x="266.0" y="224.3" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="800" fill="#12382A">接收機</text><text x="266.0" y="244.3" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="12" fill="#5A6B61">收訊號</text>
+<rect x="364" y="190" width="130" height="72" rx="12" fill="#E6EEF7" stroke="#B7CADF" stroke-width="1.8"/><text x="429.0" y="224.3" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="800" fill="#12382A">飛控板</text><text x="429.0" y="244.3" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="12" fill="#5A6B61">發指令</text>
+<rect x="532" y="190" width="170" height="72" rx="12" fill="#FBEAE4" stroke="#E7B5A6" stroke-width="1.8"/><text x="617.0" y="223.9" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="800" fill="#12382A">電子變速器 ESC</text><text x="617.0" y="243.9" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="12" fill="#5A6B61">供電＋調速</text>
+<rect x="740" y="190" width="130" height="72" rx="12" fill="#E8EFF4" stroke="#B4C9D6" stroke-width="1.8"/><text x="805.0" y="224.3" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="800" fill="#12382A">無刷馬達</text><text x="805.0" y="244.3" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="12" fill="#5A6B61">產生轉速</text>
+<rect x="908" y="190" width="120" height="72" rx="12" fill="#EDF4E3" stroke="#C6D8AF" stroke-width="1.8"/><text x="968.0" y="224.3" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="800" fill="#12382A">螺旋槳</text><text x="968.0" y="244.3" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="12" fill="#5A6B61">變成推力</text>
+<line x1="168" y1="226.0" x2="204" y2="226.0" stroke="#7E9288" stroke-width="2.4" marker-end="url(#ah)"/>
+<line x1="326" y1="226.0" x2="362" y2="226.0" stroke="#7E9288" stroke-width="2.4" marker-end="url(#ah)"/>
+<line x1="494" y1="226.0" x2="530" y2="226.0" stroke="#7E9288" stroke-width="2.4" marker-end="url(#ah)"/>
+<line x1="702" y1="226.0" x2="738" y2="226.0" stroke="#7E9288" stroke-width="2.4" marker-end="url(#ah)"/>
+<line x1="870" y1="226.0" x2="906" y2="226.0" stroke="#7E9288" stroke-width="2.4" marker-end="url(#ah)"/>
+<rect x="364" y="300" width="130" height="64" rx="12" fill="#F7ECD9" stroke="#EAD19E" stroke-width="1.8"/><text x="429.0" y="330.3" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="800" fill="#12382A">電池</text><text x="429.0" y="350.3" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="12" fill="#5A6B61">能量來源</text>
+<line x1="429" y1="300" x2="429" y2="266" stroke="#7E9288" stroke-width="2.4" marker-end="url(#ah)"/>
+<path d="M494,332 H617 V266" fill="none" stroke="#7E9288" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+<text x="624" y="322" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="13" fill="#5A6B61">同一顆電池供飛控與四顆電變</text>
+<rect x="48" y="400" width="520" height="392" rx="16" fill="#F8FBF9" stroke="#D7E2DA" stroke-width="1.5"/>
+<text x="72" y="440" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="21" font-weight="800" fill="#12382A">② 馬達型號「5212」怎麼讀</text>
+<circle cx="200" cy="600" r="66" fill="#E8EFF4" stroke="#8AA096" stroke-width="3"/>
+<circle cx="200" cy="600" r="34" fill="#FFFFFF" stroke="#8AA096" stroke-width="2"/>
+<line x1="238.0" y1="600.0" x2="260.0" y2="600.0" stroke="#B4C9D6" stroke-width="3"/>
+<line x1="226.9" y1="626.9" x2="242.4" y2="642.4" stroke="#B4C9D6" stroke-width="3"/>
+<line x1="200.0" y1="638.0" x2="200.0" y2="660.0" stroke="#B4C9D6" stroke-width="3"/>
+<line x1="173.1" y1="626.9" x2="157.6" y2="642.4" stroke="#B4C9D6" stroke-width="3"/>
+<line x1="162.0" y1="600.0" x2="140.0" y2="600.0" stroke="#B4C9D6" stroke-width="3"/>
+<line x1="173.1" y1="573.1" x2="157.6" y2="557.6" stroke="#B4C9D6" stroke-width="3"/>
+<line x1="200.0" y1="562.0" x2="200.0" y2="540.0" stroke="#B4C9D6" stroke-width="3"/>
+<line x1="226.9" y1="573.1" x2="242.4" y2="557.6" stroke="#B4C9D6" stroke-width="3"/>
+<line x1="134" y1="508" x2="266" y2="508" stroke="#C2410C" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="200" y="500" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="15" font-weight="800" fill="#C2410C">52 mm 外徑</text>
+<line x1="292" y1="560" x2="292" y2="640" stroke="#C2410C" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="302" y="605" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="15" font-weight="800" fill="#C2410C">12</text>
+<text x="302" y="624" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="13" fill="#C2410C">高度</text>
+<text x="320" y="520" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" fill="#12382A"><tspan font-weight="800" fill="#C2410C">52</tspan><tspan> → 定子外徑 52 mm</tspan></text>
+<text x="320" y="566" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" fill="#12382A"><tspan font-weight="800" fill="#C2410C">12</tspan><tspan> → 定子高度 12 mm</tspan></text>
+<text x="72" y="700" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" fill="#12382A">數字越大＝功率越大，重量也越重。</text>
+<text x="72" y="728" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" fill="#12382A">同尺寸下，選「剛好夠用」的，別貪大。</text>
+<text x="72" y="766" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="14" fill="#5A6B61">圖為示意，實際標示依各家定義略有差異。</text>
+<rect x="596" y="400" width="556" height="392" rx="16" fill="#F8FBF9" stroke="#D7E2DA" stroke-width="1.5"/>
+<text x="620" y="440" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="21" font-weight="800" fill="#12382A">③ KV 值：每 1 伏特多幾轉</text>
+<rect x="620" y="460" width="508" height="62" rx="12" fill="#E6EEF7" stroke="#B7CADF" stroke-width="1.5"/>
+<text x="874" y="500" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="22" font-weight="800" fill="#174830">空載轉速 RPM ＝ KV × 電壓（V）</text>
+<text x="620" y="552" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" fill="#12382A">例：KV 420 × 22.2 V ≈ 9,300 RPM（6S 電池、空槳）</text>
+<text x="620" y="592" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="800" fill="#C2410C">KV 高</text>
+<text x="686" y="592" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" fill="#12382A">轉得快、配小槳，輕巧但扭力小。</text>
+<text x="620" y="622" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="800" fill="#2E7A58">KV 低</text>
+<text x="686" y="622" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" fill="#12382A">轉得慢、扭力大，配大槳，農用常見。</text>
+<line x1="620" y1="646" x2="1128" y2="646" stroke="#D7E2DA" stroke-width="1.5"/>
+<text x="620" y="678" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="18" font-weight="800" fill="#12382A">電變（ESC）在做什麼</text>
+<text x="620" y="706" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="16" fill="#12382A">收飛控的油門訊號，把電池的電送進馬達。</text>
+<text x="620" y="732" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="16" fill="#12382A">選型看「電流上限」（例：40A），要留餘裕，摸起來燙就要查。</text>
+<text x="620" y="770" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="14" fill="#5A6B61">馬達、電變、槳要一起配；單換一項最容易燒。</text>
+</svg>

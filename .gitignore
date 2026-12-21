@@ -1,0 +1,7 @@
+# 本機專用，不進版控
+_備份/
+_存檔/
+_shots/
+.wrangler/
+node_modules/
+*.log

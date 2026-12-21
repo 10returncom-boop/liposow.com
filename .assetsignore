@@ -1,0 +1,15 @@
+functions
+shop/functions
+shop/_pay-inline.js
+
+# 不對外公開：備份、存檔、截圖、撰稿素材、本機設定與原始碼
+_備份
+_存檔
+_shots
+_content
+.wrangler
+.git
+*.py
+*.ps1
+*.bat
+*.log

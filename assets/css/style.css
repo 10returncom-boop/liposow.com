@@ -40,6 +40,9 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+/* 錨點跳轉補償：header 為 fixed，預留高度避免標題被遮住 */
+[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
+h2[id],h3[id],section[id],article[id]{scroll-margin-top:calc(var(--header-h) + 22px)}
 body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.8;font-size:17px;text-rendering:optimizeLegibility}
 img,svg,video{display:block;max-width:100%}
 a{color:var(--green-700);text-decoration:none;transition:color .15s}
@@ -106,15 +109,29 @@ small{font-size:.85em}
 .drawer.open .scrim{opacity:1}
 .drawer .panel{position:absolute;top:0;bottom:0;left:0;width:min(88vw,360px);background:var(--bg);transform:translateX(-104%);transition:transform .25s ease;overflow-y:auto;padding:16px 18px 44px}
 .drawer.open .panel{transform:none}
-.drawer .d-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.drawer .d-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;position:sticky;top:0;z-index:2;background:var(--bg);padding:2px 0 10px}
 .drawer .d-close{width:40px;height:40px;border:1px solid var(--line-strong);border-radius:9px;background:none;font-size:1.3rem;cursor:pointer;color:var(--ink)}
 .drawer .dl{list-style:none;padding:0}
-.drawer .dl>li>a{display:block;padding:11px 6px;color:var(--ink);font-weight:600;border-bottom:1px solid var(--line);font-family:var(--sans)}
-.drawer .sub{padding-left:16px;list-style:none}
-.drawer .sub a{display:block;padding:8px 6px;color:var(--ink-soft);font-weight:400;font-size:.95rem;border-bottom:none}
+.drawer .d-quick{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 12px}
+.drawer .d-quick .dq-lab{font-family:var(--sans);font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--sky-700);margin-right:2px}
+.drawer .d-quick a{font-family:var(--sans);font-size:.8rem;font-weight:700;color:var(--green-800);background:var(--sky-100);border:1px solid var(--sky-200);border-radius:999px;padding:6px 10px;line-height:1;text-decoration:none}
+.drawer .d-quick a.strong{color:#fff;background:var(--green-700);border-color:var(--green-700)}
+.drawer .d-quick a.hot{color:#fff;background:#C2410C;border-color:#C2410C;animation:dqBlink 1.6s ease-in-out infinite}
+@keyframes dqBlink{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.drawer .d-quick a.hot{animation:none;text-decoration:underline;text-underline-offset:3px}}
+.drawer .dl>li>a{display:block;padding:12px 44px 12px 0;color:var(--ink);font-weight:800;font-size:1rem;border-bottom:1px solid var(--line);font-family:var(--sans)}
+.drawer .sub{padding-left:10px;list-style:none}
+.drawer .sub a{display:block;padding:8px 6px;color:var(--ink-soft);font-weight:400;font-size:.95rem;font-family:var(--sans);border-bottom:none}
+/* 七大支柱可折疊（子項目預設收起，當前分類自動展開） */
+.drawer .dl>li.grp{position:relative}
+.drawer .dg-tog{position:absolute;top:5px;right:0;width:44px;height:42px;display:flex;align-items:center;justify-content:center;background:none;border:1px solid transparent;border-radius:8px;color:var(--muted);cursor:pointer}
+.drawer .dg-tog:hover{background:var(--green-100);color:var(--green-700)}
+.drawer .dg-tog::before{content:"\25BE";font-size:.86rem;line-height:1;transition:transform .2s ease}
+.drawer .grp.closed .dg-tog::before{transform:rotate(-90deg)}
+.drawer .grp.closed>ul.sub{display:none}
 
 /* ===== Layout ===== */
-.page{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;align-items:start;padding:36px 0 70px}
+.page{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;align-items:start;padding:36px 22px 70px}
 .sidebar{position:sticky;top:calc(var(--header-h) + 20px)}
 .side-head{font-size:.78rem;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .side-head .bar{width:4px;height:16px;background:var(--amber-600);border-radius:2px}
@@ -321,6 +338,19 @@ caption{caption-side:bottom;font-size:.78rem;color:var(--faint);padding:8px;text
 .footer-bottom{border-top:1px solid rgba(255,255,255,.12);max-width:var(--content);margin:0 auto;padding:18px 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem;color:#A3C2B4}
 
 /* ===== Responsive ===== */
+/* 平板／小筆電：7 個主項約需 990px，逐段收合，避免選單被右側切掉 */
+@media (max-width:1499px){
+  .nav-item>a{padding:10px 9px;font-size:.92rem}
+}
+@media (max-width:1439px){
+  .search-wrap,.header-cta{display:none}
+}
+@media (max-width:1269px){
+  .main-nav{display:none}
+  .hamburger{display:block}
+  .search-wrap{display:flex;margin-left:auto}
+  .nav-inner{gap:8px}
+}
 @media (max-width:920px){
   .page{grid-template-columns:1fr;gap:0;padding-top:22px}
   .sidebar{display:none}
@@ -352,6 +382,7 @@ caption{caption-side:bottom;font-size:.78rem;color:var(--faint);padding:8px;text
   h1{font-size:1.6rem}
   .section{padding:42px 0}
   .wrap{padding:0 16px}
+  .page{padding:22px 14px 56px}
   .band{flex-direction:column;align-items:flex-start;padding:26px 22px}
 }
 /* LINE 官方帳號浮動按鈕（右下角） */
@@ -482,3 +513,112 @@ caption{caption-side:bottom;font-size:.78rem;color:var(--faint);padding:8px;text
 .acc-head a.t:hover{text-decoration:underline;text-underline-offset:3px}
 .bl-title, .bl-thumb{color:inherit;text-decoration:none}
 .bl-title:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* shop-off:20261113 start */
+/* 測試期間隱藏商店入口；測試完成後刪除本段即可恢復 */
+#skShopEntry{display:none!important}
+a[href*="/shop/"],a[href$="/shop"],[href*="shop/index.html"]{display:none!important}
+/* shop-off:20261113 end */
+/* cert-blinking-nav */
+@keyframes certBlink{
+  0%,100%{opacity:1;-webkit-text-fill-color:#C2410C}
+  50%{opacity:.35;-webkit-text-fill-color:#C2410C}
+}
+#nv-cert>a{
+  color:#C2410C;font-weight:800;letter-spacing:.02em;
+  animation:certBlink 1.5s ease-in-out infinite;
+}
+#nv-cert>a:hover{opacity:.6}
+@media (prefers-reduced-motion:reduce){
+  #nv-cert>a{animation:none;text-decoration:underline;text-underline-offset:4px}
+}
+
+/* ===== 圖卡（figure）===== */
+.article-body figure{margin:1.5rem 0;break-inside:avoid;page-break-inside:avoid}
+.article-body figure img{margin:0;border:1px solid var(--line);border-radius:12px;background:#fff}
+.article-body figcaption{font-family:var(--sans);font-size:.9rem;color:var(--ink-soft);line-height:1.75;margin-top:10px;text-align:center}
+.article-body figcaption b{color:var(--ink)}
+@media (max-width:640px){.article-body figcaption{text-align:left;font-size:.86rem}}
+
+
+/* ===== 詢價 CTA 與服務卡（20261220） ===== */
+.cta-box{background:linear-gradient(180deg,#F4F9F5,#EAF3ED);border:1px solid var(--line-strong);border-radius:16px;padding:24px 26px;margin:2.2rem 0}
+.cta-box h3{margin:0 0 6px;font-size:1.06rem;color:var(--green-700)}
+.cta-box p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.7}
+.cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cta-actions .btn{font-size:.92rem;padding:10px 18px}
+.cta-note{display:block;border-left:3px solid var(--green-600);background:#F6FAF7;padding:12px 16px;border-radius:0 10px 10px 0;font-size:.88rem;color:var(--muted);margin:2rem 0 1rem}
+@media (max-width:600px){.cta-box{padding:18px 16px}.cta-actions .btn{width:100%;justify-content:center}}
+
+
+/* ===== 側欄樹狀子選單（20261220） ===== */
+.side-list li.has-sub{border-bottom:1px solid var(--line)}
+.side-list li.has-sub>.side-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.s-caret{color:var(--faint);font-size:.76rem;line-height:1}
+.side-list li.has-sub.parent-active>.side-top{color:var(--green-700)}
+.side-sub{list-style:none;margin:0;padding:0 0 10px;position:relative}
+.side-sub::before{content:"";position:absolute;left:22px;top:-6px;bottom:22px;width:1.5px;background:#CBDFD5}
+.side-sub li{border-bottom:none;position:relative}
+.side-sub li::before{content:"";position:absolute;left:22px;top:19px;width:13px;height:1.5px;background:#CBDFD5}
+.side-sub a{display:block;padding:9px 12px 9px 44px;font-size:.9rem;font-weight:500;color:var(--muted)}
+.side-sub a:hover{background:var(--green-100);color:var(--green-700)}
+.side-sub li.here>a{background:var(--green-100);color:var(--green-700);font-weight:700;border-left:3px solid var(--green-600);padding-left:41px}
+@media (max-width:920px){.side-sub a{padding-left:38px}.side-sub::before{left:18px}.side-sub li::before{left:18px}}
+
+/* ===== 系列子題卡片帶（底圖沿用首頁 hero） ===== */
+.uav-band{margin:22px 0 6px;border-radius:16px;overflow:hidden;border:1px solid #21503C;
+  box-shadow:var(--shadow-m);
+  background:linear-gradient(100deg,rgba(10,34,24,.86) 0%,rgba(10,34,24,.66) 52%,rgba(10,34,24,.40) 100%),
+    url("../../img/hero-terrace.webp?v=20261106j") center / cover no-repeat}
+.uav-band .ub-in{padding:24px 26px 22px}
+.uav-band .ub-eyebrow{display:inline-block;font-size:.74rem;letter-spacing:.16em;font-weight:800;color:#CBE4D6}
+.uav-band h2{color:#fff;font-size:1.16rem;font-family:var(--sans);margin:6px 0 16px;letter-spacing:.01em}
+.ub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ub-card{display:block;background:rgba(255,255,255,.95);border:1px solid rgba(255,255,255,.7);border-radius:12px;
+  padding:14px 16px 12px;text-decoration:none;box-shadow:0 6px 16px rgba(6,24,16,.20);
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.ub-card b{display:block;font-family:var(--sans);font-size:1rem;color:var(--ink);margin-bottom:5px}
+.ub-card span{display:block;font-size:.85rem;color:var(--muted);line-height:1.6}
+.ub-card i{display:block;margin-top:9px;font-style:normal;font-size:.82rem;font-weight:800;color:var(--green-700)}
+.ub-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(6,24,16,.30);background:#fff}
+.ub-card.now{background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.55);box-shadow:none}
+.ub-card.now b{color:#fff}
+.ub-card.now span{color:#DCEBE2}
+.ub-card.now i{color:#BBD8C8}
+@media (max-width:1080px){.ub-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.ub-grid{grid-template-columns:1fr}.uav-band .ub-in{padding:20px 18px 18px}}
+.ub-card.now{background:rgba(255,255,255,.80);border:1px dashed rgba(30,90,68,.55);box-shadow:none}
+.ub-card.now b{color:var(--green-800)}
+.ub-card.now span{color:#3C5A4C}
+.ub-card.now i{color:var(--green-700)}
+.side-list li.in-sec>.side-top{color:var(--green-700);font-weight:700}
+/* 簡化版子題卡：只有名稱 */
+.ub-grid{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
+.ub-card{padding:12px 16px;display:flex;align-items:center;min-height:52px}
+.ub-card b{margin:0;font-size:1rem;line-height:1.4}
+.uav-band h2{margin:4px 0 12px;font-size:1.08rem}
+.uav-band .ub-in{padding:22px 24px 20px}
+@media (max-width:760px){.ub-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.ub-grid{grid-template-columns:1fr}.uav-band{margin:16px 0 4px}}
+
+/* 系列子題達 5 項時並排一行 */
+@media (min-width:1080px){.uav-band .ub-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+@media (min-width:1080px){.uav-band .ub-card{padding:12px 12px}.uav-band .ub-card b{font-size:.92rem;white-space:nowrap}}
+
+/* 三類機型實機卡（選機頁 tech-drones） */
+.msechead{margin:22px 0 2px}
+.msechead h2{margin:0 0 6px}
+.msechead h2{border-left:4px solid var(--amber-600);padding-left:14px}
+.msechead p{margin:0}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 6px;column-span:all}
+.mcard{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(18,56,42,.05)}
+.mcard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.mcard .mc-b{padding:14px 16px 16px}
+.mcard h4{margin:0;font-size:1.02rem;color:var(--ink);font-family:var(--serif);font-weight:800}
+.mcard .mc-tag{display:block;font-size:.76rem;color:var(--muted);margin:2px 0 9px;letter-spacing:.01em}
+.mcard ul{margin:0;padding-left:1.05em;font-size:.88rem;line-height:1.62;color:var(--ink-soft)}
+.mcard ul li{margin:0 0 3px}
+.mcard ul li b{color:var(--green-800)}
+.mnote{font-size:.84rem;color:var(--muted);margin:8px 0 0;column-span:all}
+@media (max-width:980px){.mgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.mgrid{grid-template-columns:1fr;gap:14px}.mcard img{aspect-ratio:16/9}.mcard .mc-b{padding:13px 15px 15px}}

@@ -1,0 +1,20 @@
+START 7809 -> lecture-1
+[libx264 @ 0000022cef6475c0] Weighted P-Frames: Y:0.7% UV:0.2%
+[libx264 @ 0000022cef6475c0] kb/s:393.78
+[aac @ 0000022cef64e300] Qavg: 126.820
+DONE lecture-1 5.6 MB
+START 7810 -> lecture-2
+[libx264 @ 000001aa76d0c440] Weighted P-Frames: Y:2.6% UV:0.8%
+[libx264 @ 000001aa76d0c440] kb/s:350.95
+[aac @ 000001aa76d03640] Qavg: 125.687
+DONE lecture-2 54.5 MB
+START 7811 -> lecture-3
+[libx264 @ 0000018dfb6590c0] Weighted P-Frames: Y:0.4% UV:0.1%
+[libx264 @ 0000018dfb6590c0] kb/s:289.78
+[aac @ 0000018dfb64cb00] Qavg: 125.693
+DONE lecture-3 18.2 MB
+START 7812 -> lecture-4
+[libx264 @ 000001d2d7ca9e40] Weighted P-Frames: Y:0.3% UV:0.0%
+[libx264 @ 000001d2d7ca9e40] kb/s:268.61
+[aac @ 000001d2d7ca4280] Qavg: 126.305
+DONE lecture-4 43.3 MB
