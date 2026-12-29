@@ -1,0 +1,6 @@
+START 7842 -> lecture-5
+[aac @ 0000023d934e31c0] Qavg: 127.582
+DONE lecture-5 14.7 MB
+START 7843 -> lecture-6
+[aac @ 000001d4f7609440] Qavg: 125.767
+DONE lecture-6 70.1 MB

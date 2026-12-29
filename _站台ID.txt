@@ -1,0 +1,4 @@
+id: liposow20261221_CF
+folder: liposow20261221_CF
+root: EN21
+note: This code name is fixed and does not change if the folder is renamed or moved.

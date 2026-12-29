@@ -1,4 +1,4 @@
-/* 農翔誌 LipoSow — 需求單與詢價入口
+/* 農飛飛 LipoSow — 需求單與詢價入口
    把下面 4 個值填好就會開始運作（沒填也能上線，只是表單會提示改用聯絡頁） */
 window.LIPO_CONFIG = {
   email: '',        // 例：service@liposow.com
@@ -79,7 +79,7 @@ window.LIPO_CONFIG = {
       });
       return;
     }
-    var subject = encodeURIComponent('【農翔誌】' + title);
+    var subject = encodeURIComponent('【農飛飛】' + title);
     var mail = 'mailto:' + C.email + '?subject=' + subject + '&body=' + encodeURIComponent(body + '\n\n— 來自 ' + location.href);
     window.location.href = mail;
     note(form, '已開啟郵件軟體，按「傳送」才算完成；沒反應請直接寄 ' + C.email, true);

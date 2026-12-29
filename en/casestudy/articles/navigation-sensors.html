@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which is more reliable, GPS or inertial navigation? Test question logic for positioning, image transmission and obstacle avoidance</title>
+<meta name="description" content="Non-autonomous (GPS) navigation is susceptible to interference, and autonomous (inertial) navigation errors accumulate; the navigation system provides position, speed and attitude. It also organizes the analog and digital forms of image transmission, the computing requirements of on-board processors and the risks of data links.">
+<meta name="keywords" content="GPS navigation is susceptible to interference, inertial navigation error accumulation, UAV navigation system provides position, speed and attitude, UAV image transmission analog digital, airborne processor computing requirements, UAV obstacle avoidance sensor, UAV data link failure">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://liposow.com/en/casestudy/articles/navigation-sensors.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nong Feifei LipoSow">
+<meta property="og:title" content="Which is more reliable, GPS or inertial navigation? Test question logic for positioning, image transmission and obstacle avoidance">
+<meta property="og:description" content="Non-autonomous (GPS) navigation is susceptible to interference, and autonomous (inertial) navigation errors accumulate; the navigation system provides position, speed and attitude. It also organizes the analog and digital forms of image transmission, the computing requirements of on-board processors and the risks of data links.">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://liposow.com/casestudy/articles/navigation-sensors.html">
+<link rel="icon" type="image/svg+xml" href="">
+<link rel="stylesheet" href="../../assets/css/style.css?v=20261229t">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+TC:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+
+.alist{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:1.2rem 0 1.4rem}
+.alist a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-m);padding:14px 16px;text-decoration:none;box-shadow:var(--shadow-s);transition:border-color .15s}
+.alist a:hover{border-color:var(--green-600)}
+.alist .t{font-weight:700;color:var(--ink);font-size:.96rem;line-height:1.45}
+.alist .m{font-size:.78rem;color:var(--muted);margin-top:6px;letter-spacing:.03em}
+.alist .c{font-size:.8rem;color:var(--sky-700);font-weight:700;margin-top:8px}
+.fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:1rem 0 1.2rem;padding:12px 14px;background:var(--green-50,#F1F7F3);border:1px solid var(--line);border-radius:var(--radius-m)}
+.fbar label{font-size:.85rem;font-weight:700;color:var(--ink-soft)}
+.fbar select{font-size:.95rem;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-width:180px}
+.fbar .cnt{font-size:.82rem;color:var(--muted);margin-left:auto}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-m);overflow:hidden;box-shadow:var(--shadow-s);margin:1.1rem 0 1.4rem}
+.hero img{width:100%;height:340px;object-fit:cover;object-position:center 40%;display:block}
+.hero figcaption{padding:10px 14px;font-size:.84rem;color:var(--muted)}
+@media (max-width:640px){.alist{grid-template-columns:1fr}.hero img{height:220px}}
+
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Which is more reliable, GPS or inertial navigation? Test question logic for positioning, image transmission and obstacle avoidance", "description": "Non-autonomous (GPS) navigation is susceptible to interference, and autonomous (inertial) navigation errors accumulate; the navigation system provides position, speed and attitude. It also organizes the analog and digital forms of image transmission, the computing requirements of on-board processors and the risks of data links.", "inLanguage": "en", "author": {"@type": "Person", "name": "Chen Xinxu"}, "publisher": {"@type": "Organization", "name": "Nong Feifei", "url": "https://liposow.com"}, "datePublished": "2026-11-06", "dateModified": "2026-11-06", "mainEntityOfPage": "https://liposow.com/casestudy/articles/navigation-sensors", "about": [{"@type": "Thing", "name": "subject knowledge"}, {"@type": "Thing", "name": "Remote control drone operation certificate training"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "front page", "item": "https://liposow.com/"}, {"@type": "ListItem", "position": 2, "name": "Case resources", "item": "https://liposow.com/resources.html"}, {"@type": "ListItem", "position": 3, "name": "Pingtung training class case", "item": "https://liposow.com/casestudy/"}, {"@type": "ListItem", "position": 4, "name": "Featured Articles", "item": "https://liposow.com/casestudy/articles/"}, {"@type": "ListItem", "position": 5, "name": "Which is more reliable, GPS or inertial navigation? Test question logic for positioning, image transmission and obstacle avoidance", "item": "https://liposow.com/casestudy/articles/navigation-sensors"}]}</script>
+<!-- LANGPAIR:S -->
+<link rel="alternate" hreflang="zh-Hant" href="https://liposow.com/casestudy/articles/navigation-sensors.html">
+<link rel="alternate" hreflang="en" href="https://liposow.com/en/casestudy/articles/navigation-sensors.html">
+<link rel="alternate" hreflang="x-default" href="https://liposow.com/casestudy/articles/navigation-sensors.html">
+<!-- LANGPAIR:E -->
+<style id='lx-switch-css'>.lx-switch{display:inline-flex;align-items:center;align-self:center;flex:0 0 auto;order:9999;height:1.9em;margin-left:10px;padding-left:10px;border-left:1px solid rgba(128,128,128,.42);color:inherit;opacity:.82;font-family:inherit;font-size:14px;font-weight:inherit;letter-spacing:.1em;line-height:1;text-decoration:none;white-space:nowrap}.lx-switch:hover,.lx-switch:focus-visible{opacity:1}@media(max-width:640px){.lx-switch{margin-left:6px;padding-left:6px;font-size:12px}}header nav{min-width:0;flex-shrink:1}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="liposow-roundfont-link" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet"><style id="liposow-round-font">:root{--sans:"Huninn","jf-openhuninn","M PLUS Rounded 1c","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif!important;--serif:"Huninn","jf-openhuninn","Noto Serif TC","Songti TC",serif!important}body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,.btn,.nav-inner a,.header-cta,.header-lang,.brand,.footer-in a,.footer-in h4{font-family:"Huninn","jf-openhuninn","M PLUS Rounded 1c","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif!important}h1,h2,h3,h4{font-weight:700;letter-spacing:.01em}</style><style id="liposow-en-header-fit">html[lang="en"] .site-header .nav-inner{gap:8px}html[lang="en"] .site-header .brand{flex:0 0 auto}html[lang="en"] .site-header .brand .bt b{font-size:.88rem;line-height:1.15;white-space:nowrap}html[lang="en"] .main-nav{min-width:0;flex:1 1 auto;justify-content:flex-start;gap:0}html[lang="en"] .main-nav .nav-item>a{font-size:.72rem;padding:0 3px;white-space:nowrap;letter-spacing:-.01em}html[lang="en"] .main-nav .nav-item>a .caret{font-size:.55rem;margin-left:2px}html[lang="en"] .search-wrap .search-input{width:120px;font-size:.78rem}html[lang="en"] .header-cta{font-size:.8rem;padding:0 14px}@media(max-width:1200px){html[lang="en"] .main-nav .nav-item>a{font-size:.72rem}}</style><style id="liposow-en-zh-pill">.site-header .lx-switch{display:inline-flex;align-items:center;height:34px;padding:0 14px;margin-left:8px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green-700);font-weight:700;font-size:.82rem;text-decoration:none;white-space:nowrap;box-shadow:0 2px 8px rgba(27,42,35,.06);flex:0 0 auto}.site-header .lx-switch:hover{background:#EEF5F1;border-color:var(--green-600)}.footer-search{max-width:560px;margin:0 auto 24px;padding:0 22px;width:100%}.footer-search .search-wrap{display:flex!important;position:relative;margin:0}.footer-search .search-input{width:100%;background:rgba(255,255,255,.96);border-color:rgba(255,255,255,.35)}.footer-search .search-results{left:0;right:auto}</style></head>
+<body>
+
+
+
+
+
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-inner">
+    <a class="brand" href="../../index.html"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#1E5A44"/><path d="M9 22h22" stroke="#E5EFE9" stroke-width="2.4" stroke-linecap="round"/><circle cx="9.5" cy="19" r="3.4" fill="none" stroke="#E5EFE9" stroke-width="2"/><circle cx="9.5" cy="25" r="3.4" fill="none" stroke="#E5EFE9" stroke-width="2"/><circle cx="30.5" cy="19" r="3.4" fill="none" stroke="#E5EFE9" stroke-width="2"/><circle cx="30.5" cy="25" r="3.4" fill="none" stroke="#E5EFE9" stroke-width="2"/></svg><span class="bt"><b>Nong Feifei LipoSow</b></span></a>
+    <nav class="main-nav" id="mainNav" aria-label="Main tour"><div class="nav-item" id="nv-tech"><a href="../../tech.html">drone technology<span class="caret">▾</span></a><div class="mega"><div class="mcol"><span>Hardware equipment</span><a href="../../tech-uav-cards.html">Basic knowledge about drones</a><a href="../../tech-uav-types.html">Type of drone</a><a href="../../tech-uav-usecase.html">Differences in uses of drones</a><a href="../../tech-uav-components.html">UAV system components</a><a href="../../tech-uav-flight.html">Principles of flight</a><a href="../../tech-drones.html">How to choose agricultural drone models</a><a href="../../tech-starter.html">How to get started with drone technology</a><a href="../../tech-power.html">Battery and power system</a><a href="../../tech-nav.html">Positioning, obstacle avoidance and navigation</a></div><div class="mcol"><span>Sensing and Imaging</span><a href="../../tech-sensors.html">Multispectral, thermal imaging</a><a href="../../tech-ai.html">AI identifies pests and fertilizer deficiencies</a><a href="../../tech-cloud.html">Cloud data processing</a></div><div class="mcol"><span>automatic flight</span><a href="../../tech-autopilot.html">Automatic route and mission planning</a><a href="../../tech-variable.html">Variable Implementation and Prescription Charts</a><a href="../../tech-fleet.html">Fleets and Automata</a></div></div></div><div class="nav-item" id="nv-agri"><a href="../../agri.html">Agricultural industry chain<span class="caret">▾</span></a><div class="mega"><div class="mcol"><span>before planting</span><a href="../../agri-pre.html">Field survey and area measurement</a><a href="../../agri-soil.html">Soil zoning and planting planning</a><a href="../../agri-slope.html">Hillside risk assessment</a></div><div class="mcol"><span>Under planting management</span><a href="../../agri-monitor.html">Crop growth and stress monitoring</a><a href="../../agri-spray.html">Plant protection spraying and drift protection</a><a href="../../agri-sow.html">Sowing, spreading fertilizers and granules</a><a href="../../agri-assist.html"></a></div><div class="mcol"><span>Post-harvest and downstream</span><a href="../../agri-post.html">Yield estimation and harvest research and judgment</a><a href="../../agri-disaster.html">Disaster investigation and loss assessment</a><a href="../../agri-trace.html">Farmland resume and brand marketing</a></div><div class="mcol"><span>Service Ecosystem</span><a href="../../agri-service.html">Aerial Defense and Surveying and Mapping Service Team</a><a href="../../agri-chain.html">Machinery maintenance supply chain</a></div></div></div><div class="nav-item" id="nv-life"><a href="../../life.html">Drones and life<span class="caret">▾</span></a><div class="mega"><div class="mcol"><span>Casual aerial photography</span><a href="../../life-record.html">Travel, landscape aerial photography</a><a href="../../life-event.html">Event and Wedding Records</a></div><div class="mcol"><span>Life services</span><a href="../../life-deliver.html">Distribution to mountainous areas and remote areas</a><a href="../../life-patrol.html">Patrolling, Search and Rescue and Exploration</a></div><div class="mcol"><span>Inspection and maintenance</span><a href="../../life-inspect.html">Roof, facade and solar inspection</a><a href="../../life-site.html">Construction site progress record</a></div><div class="mcol"><span>Play and learn</span><a href="../../life-starter.html">Getting Started with Aerial Photography for Beginners</a><a href="../../life-race.html">Racing and fancy flying</a><a href="../../life-edu.html">Parenting science courses</a></div></div></div><div class="nav-item" id="nv-reg"><a href="../../reg.html">regulatory security costs<span class="caret">▾</span></a><div class="mega"><div class="mcol"><span>regulations</span><a href="../../reg-law.html">Airframe registration and pilot license</a><a href="../../reg-no-fly.html">No fly zone and application</a><a href="../../reg-env.html">Environmental Responsibility of Spraying</a></div><div class="mcol"><span>Work safety</span><a href="../../reg-weather.html">Determining weather conditions</a><a href="../../reg-obstacle.html">Obstacle avoidance and emergency response</a><a href="../../reg-drift.html">Chemical drift and disputes over neighboring fields</a></div><div class="mcol"><span>cost and operations</span><a href="../../reg-cost.html">investment and maintenance costs</a><a href="../../reg-model.html">Self-purchase, cooperative, outsourcing</a></div></div></div><div class="nav-item" id="nv-future"><a href="../../future.html">Sustainable future<span class="caret">▾</span></a><div class="mega"><div class="mcol"><span>Development trend</span><a href="../../future-tech.html">Technology and industrial upgrading</a><a href="../../future-auto.html">Fully automated airports and fleets</a><a href="../../future-ai.html">AI agricultural decision-making</a></div><div class="mcol"><span>permaculture</span><a href="../../future-sustain.html">Reduce drugs, water and carbon</a><a href="../../future-organic.html">Organic and Slope Conservation</a></div></div></div><div class="nav-item" id="nv-resources"><a href="../../resources.html">Case resources<span class="caret">▾</span></a><div class="mega"><div class="mcol"><span>Practical cases</span><a href="../../resources-case.html">Taiwan agricultural case</a><a href="../../resources-oversea.html">Practices of large overseas farms</a></div><div class="mcol"><span>Tools and Resources</span><a href="../../resources-tools.html">Field work checklist</a><a href="../../resources-training.html">Pilot training resources</a><a href="../../resources-terms.html">Noun comparison table</a></div><div class="mcol"><span>Site index</span><a href="../../sitemap.html">Knowledge base directory</a><a href="../../practice.html">Practical theme area</a></div></div></div><div class="nav-item" id="nv-blog"><a href="../../blog/index.html">Feifei Notes</a></div><div class="nav-item" id="nv-cert"><a href="../../certificates.html">Certificate area</a></div><div class="nav-item" id="nv-service"><a href="../../services.html">Xiaofei Chuxing</a></div></nav>
+<!-- LANGSW:S --><a class="lx-switch" href="../../../casestudy/articles/navigation-sensors.html" hreflang="zh-Hant" lang="zh-Hant" aria-label="切換為中文" title="切換為中文">中文</a><!-- LANGSW:E -->
+
+
+
+
+
+    <a class="header-cta" href="../../contact.html">Contact us</a>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="header-spacer"></div>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="d-head"><span class="serif" style="font-weight:800">Nong Feifei</span><button class="d-close" data-close aria-label="closure">×</button></div>
+    <div class="d-quick"><span class="dq-lab">Popular</span><a class="hot" href="../../certificates.html">Certificate area</a><a href="../../practice.html" class="strong">Practical theme area</a><a href="../../blog/index.html">Feifei Notes</a></div><ul class="dl"><li><a href="../../tech-uav-cards.html">drone technology</a><ul class="sub"><li><a href="../../tech-uav-cards.html">Basic knowledge about drones</a></li><li><a href="../../tech-drones.html">How to choose agricultural drone models</a></li><li><a href="../../tech-starter.html">How to get started with drone technology</a></li><li><a href="../../tech-power.html">Battery and power system</a></li><li><a href="../../tech-nav.html">Positioning, obstacle avoidance and navigation</a></li><li><a href="../../tech-sensors.html">Multispectral, thermal imaging</a></li><li><a href="../../tech-ai.html">AI identifies pests and fertilizer deficiencies</a></li><li><a href="../../tech-cloud.html">Cloud data processing</a></li><li><a href="../../tech-autopilot.html">Automatic route and mission planning</a></li><li><a href="../../tech-variable.html">Variable Implementation and Prescription Charts</a></li><li><a href="../../tech-fleet.html">Fleets and Automata</a></li></ul></li><li><a href="../../agri.html">Agricultural industry chain</a><ul class="sub"><li><a href="../../agri-pre.html">Field survey and area measurement</a></li><li><a href="../../agri-soil.html">Soil zoning and planting planning</a></li><li><a href="../../agri-slope.html">Hillside risk assessment</a></li><li><a href="../../agri-monitor.html">Crop growth and stress monitoring</a></li><li><a href="../../agri-spray.html">Plant protection spraying and drift protection</a></li><li><a href="../../agri-sow.html">Sowing, spreading fertilizers and granules</a></li><li><a href="../../agri-assist.html"></a></li><li><a href="../../agri-post.html">Yield estimation and harvest research and judgment</a></li><li><a href="../../agri-disaster.html">Disaster investigation and loss assessment</a></li><li><a href="../../agri-trace.html">Farmland resume and brand marketing</a></li><li><a href="../../agri-service.html">Aerial Defense and Surveying and Mapping Service Team</a></li><li><a href="../../agri-chain.html">Machinery maintenance supply chain</a></li></ul></li><li><a href="../../life.html">Drones and life</a><ul class="sub"><li><a href="../../life-record.html">Travel, landscape aerial photography</a></li><li><a href="../../life-event.html">Event and Wedding Records</a></li><li><a href="../../life-deliver.html">Distribution to mountainous areas and remote areas</a></li><li><a href="../../life-patrol.html">Patrolling, Search and Rescue and Exploration</a></li><li><a href="../../life-inspect.html">Roof, facade and solar inspection</a></li><li><a href="../../life-site.html">Construction site progress record</a></li><li><a href="../../life-starter.html">Getting Started with Aerial Photography for Beginners</a></li><li><a href="../../life-race.html">Racing and fancy flying</a></li><li><a href="../../life-edu.html">Parenting science courses</a></li></ul></li><li><a href="../../reg.html">regulatory security costs</a><ul class="sub"><li><a href="../../reg-law.html">Airframe registration and pilot license</a></li><li><a href="../../reg-no-fly.html">No fly zone and application</a></li><li><a href="../../reg-env.html">Environmental Responsibility of Spraying</a></li><li><a href="../../reg-weather.html">Determining weather conditions</a></li><li><a href="../../reg-obstacle.html">Obstacle avoidance and emergency response</a></li><li><a href="../../reg-drift.html">Chemical drift and disputes over neighboring fields</a></li><li><a href="../../reg-cost.html">investment and maintenance costs</a></li><li><a href="../../reg-model.html">Self-purchase, cooperative, outsourcing</a></li></ul></li><li><a href="../../future.html">Sustainable future</a><ul class="sub"><li><a href="../../future-tech.html">Technology and industrial upgrading</a></li><li><a href="../../future-auto.html">Fully automated airports and fleets</a></li><li><a href="../../future-ai.html">AI agricultural decision-making</a></li><li><a href="../../future-sustain.html">Reduce drugs, water and carbon</a></li><li><a href="../../future-organic.html">Organic and Slope Conservation</a></li></ul></li><li><a href="../../resources.html">Case resources</a><ul class="sub"><li><a href="../../resources-case.html">Taiwan agricultural case</a></li><li><a href="../../resources-oversea.html">Practices of large overseas farms</a></li><li><a href="../../resources-tools.html">Field work checklist</a></li><li><a href="../../resources-training.html">Pilot training resources</a></li><li><a href="../../resources-terms.html">Noun comparison table</a></li></ul></li><li><a href="../../about.html">about Us</a></li><li><a href="../../contact.html">Contact us</a></li><li><a href="../../sitemap.html">Knowledge base directory</a></li><li><a href="../../services.html">Xiaofei Chuxing</a></li><li><a href="../../practice.html">Practical theme area (50 articles)</a></li></ul>
+  </div>
+</div>
+<main><div class="wrap page">
+<aside class="sidebar">
+  <div class="side-head"><span class="bar"></span>Pingtung training class case</div>
+  <ul class="side-list">
+    <li><a class="side-top" href="../index.html">Case overview</a></li>
+    <li><a class="side-top" href="../schedule.html">Complete class schedule for 40 days</a></li>
+    <li><a class="side-top" href="../resources.html">Textbook and question bank list</a></li>
+    <li><a class="side-top" href="index.html">20 special articles</a></li>
+  </ul>
+  <div class="side-head" style="margin-top:22px"><span class="bar"></span>Classification of this site · Case resources</div>
+  <ul class="side-list">
+    <li><a class="side-top" href="../../resources-case.html">Taiwan agricultural case</a></li>
+    <li><a class="side-top" href="../../resources-oversea.html">Practices of large overseas farms</a></li>
+    <li><a class="side-top" href="../../resources-tools.html">Field work checklist</a></li>
+    <li><a class="side-top" href="../../resources-training.html">Pilot training resources</a></li>
+    <li><a class="side-top" href="../../resources-terms.html">Noun comparison table</a></li>
+  </ul>
+</aside>
+<div class="content">
+<nav class="breadcrumb"><a href="../../index.html">front page</a><span class="sep">›</span><a href="../../resources.html">Case resources</a><span class="sep">›</span><a href="../index.html">Pingtung training class case</a><span class="sep">›</span><a href="index.html">Featured Articles</a><span class="sep">›</span><span>subject knowledge</span></nav>
+<span class="eyebrow">Subject knowledge · Pingtung training course special topics</span>
+<h1>Which one is more reliable, GPS or inertial navigation: positioning, image transmission and obstacle avoidance?</h1>
+<div class="article-meta"><span>Author: Chen Xinxu</span><span>Category: Subject knowledge</span><span>Update: 2026-11-06</span><span class="chip">#pingtungtrainingclass</span><span class="chip sky">#drone</span><span class="chip">#subjectknowledge</span></div>
+<p class="lead">"Why does my machine float under a tree?" "Why does the return trip after entering a tunnel get messy?" These are all related to the characteristics of the navigation system. Subject examination questions ask about these characteristics.</p>
+<figure class="hero"><img src="../../img/cs-computer-room-2.webp" width="1280" height="720" loading="lazy" alt="In the simulated flight in the information classroom, we will deliberately practice how to handle when the GPS signal is poor."><figcaption>In the simulated flight in the information classroom, we will deliberately practice how to handle when the GPS signal is poor.</figcaption></figure>
+<article class="article-body">
+<p>This group of questions on navigation and sensing has only one sentence at its core:<strong>No navigation is completely reliable</strong>. Each has specific weaknesses, and it’s the operator’s job to know where those weaknesses are and when not to rely on it.</p>
+
+<h2>Two kinds of navigation, two disadvantages</h2>
+<div class="tablewrap"><table>
+<caption>Classification and Weaknesses of Navigation Systems (Based on Question Bank)</caption>
+<colgroup><col style="width:26%"><col style="width:32%"><col style="width:42%"></colgroup>
+<thead><tr><th>type</th><th>example</th><th>Main disadvantages</th></tr></thead>
+<tbody>
+<tr><td>non-autonomous navigation</td><td>GPS/satellite positioning</td><td><strong>susceptible to interference</strong>(Obscuration, reflection, signal spoofing)</td></tr>
+<tr><td>autonomous navigation</td><td>Inertial Navigation (IMU)</td><td><strong>Error accumulation increases</strong></td></tr>
+</tbody></table></div>
+<p>This is why modern flight control requires "fusion": relying on inertia for a short time, relying on satellites for a long time, and then using vision or optical flow corrections midway. When the satellite signal drops to only a few satellites, the flight control will automatically downgrade and switch to attitude mode - at this time, the aircraft will not help you fix the position, and all drifts must be corrected by hand.</p>
+<p>What information does the navigation system provide? The answer to the question bank is<strong>Position, speed, flight attitude, all of the above</strong>。</p>
+
+<h2>Two forms of image transmission</h2>
+<p>The main data transmission forms of remote control drone image transmission are divided into<strong>Analogy and Numbers</strong>. Analog image transmission has low latency but poor image quality and anti-interference; digital image transmission has good image quality and can be encrypted, but has high bandwidth and computing requirements. In practice, interference is often judged by regular stripes (analog) or entire delays or mosaics (digital) appearing on the screen.</p>
+
+<h2>Why does computing demand keep rising?</h2>
+<p><strong>Computational requirements</strong>. Multispectral, thermal imaging, real-time identification, and obstacle avoidance point clouds all require computing power. This is why agricultural machines are becoming more and more like “flying computers.”</p>
+
+<h2>Four Sensing Risks That Are Easily Ignored</h2>
+<ul>
+<li><strong>Beside tall buildings</strong>: Ground obstacles affect the flow of wind, the operator should pay special attention<strong>Turbulence caused by rapid changes in wind speed and direction</strong>。</li>
+<li><strong>data link</strong>: In valleys and near metal structures, remote control and video transmission may be attenuated at the same time; the return setting must be confirmed as "climb to a safe altitude and then return" before takeoff.</li>
+<li><strong>magnetic interference</strong>: Compass abnormalities may occur near steel bridges and base stations. Calibrating and confirming the direction of the aircraft nose before takeoff is a basic skill.</li>
+<li><strong>Out of sight</strong>: Even if the image transmission is normal, if you can’t see the machine body, you lose the last layer of insurance; operations outside line of sight are excluded items that require advanced certificates and permissions.</li>
+</ul>
+<h2>Here is the value of the simulator</h2>
+<p>In this case, 14 simulated flights were scheduled on two days, September 08 and September 09. The students would deliberately create "poor GPS signal" and "single crosswind" situations in the simulator to practice pure hand flying without relying on fixed-point assistance. The cost of this kind of practice on a real machine is too high - one fall costs thousands to tens of thousands of yuan.</p>
+
+<h2>Turn risks into a checklist</h2>
+<p>Before taking off, ask:<strong>How many satellites can be received here? Is there any abnormality in the compass? Is the image transmission delay normal? How will it come back when the signal is lost?</strong>. After asking four questions, you can usually decide whether or not you want to fly today.</p>
+<div class="callout sky"><span class="ct">Interpretation principles</span>The sensor won’t "break to show you", it will just give you wrong numbers. So develop the habit of looking at trends: hover at the same place for 30 seconds. If the height and position continue to drift slowly, it’s time to check the sensing signal.</div>
+<p>Further reading:<a href="multirotor-control.html">Division of work between flight control and ESC</a>、<a href="aviation-weather.html">Meteorological conditions</a>、<a href="simulator-training.html">Simulator training menu</a>。</p>
+</article>
+<section class="rel-block">
+<h2>Related articles</h2>
+<div class="acc rel-acc">
+<div class="acc-item"><div class="acc-main"><button class="acc-head" type="button" aria-expanded="false"><span class="t">What happens if the center of gravity is too far forward or too far back: three axes, posture and balance</span><span class="chev">▾</span></button><div class="acc-body"><div class="acc-body-in"><p>Sort out the impact of the center of gravity on multi-rotor and helicopters from the question bank: moving the center of gravity forward requires greater downward lift, affecting high-speed forward flight, and the offset of the center of gravity of the multi-rotor causes control difficulties; and sorted out the definitions of the longitudinal axis, transverse axis, vertical axis and stability and balance.</p><p><a href="aero-cg-axis.html?v=20261106l">Read more →</a></p></div></div></div></div>
+<div class="acc-item"><div class="acc-main"><button class="acc-head" type="button" aria-expanded="false"><span class="t">Lift, drag and velocity squared: aerodynamic forces most commonly tested in subjects</span><span class="chev">▾</span></button><div class="acc-body"><div class="acc-body-in"><p>Use examples from the question bank to dissect the concepts that lift and drag are proportional to the square of speed, air density is inversely proportional to temperature, air pressure decreases by about 1 inch of mercury for every 1,000 feet of altitude increase, and why electricity is consumed faster when the wind is strong.</p><p><a href="aero-lift-drag.html?v=20261106l">Read more →</a></p></div></div></div></div>
+<div class="acc-item"><div class="acc-main"><button class="acc-head" type="button" aria-expanded="false"><span class="t">What is being taught in assembly and maintenance classes: plant protection machines, hanging machines and basic maintenance</span><span class="chev">▾</span></button><div class="acc-body"><div class="acc-body-in"><p>The training class takes three days (08/31 basic assembly, 09/01 plant protection machine assembly and maintenance, 09/02 agricultural hanging machine assembly and maintenance) to establish the concept of the machine body. Explain the key points of inspection of blades, motors, electronic transformers, flight control and spray systems, and why maintenance courses should be scheduled before flying.</p><p><a href="assembly-maintenance.html?v=20261106l">Read more →</a></p></div></div></div></div>
+</div>
+</section>
+
+<div class="callout sky"><span class="ct">Extension of the same series</span><ul style="margin:.4rem 0 0"><li><a href="multirotor-control.html">How to fly a four-axis drone: rotor, flight control, ESC and four attitudes</a></li><li><a href="aviation-weather.html">Wind shear, microburst airflow and low-altitude turbulence: seven key points in meteorological examination questions</a></li><li><a href="simulator-training.html">What to practice in the simulator: 14 sessions of simulated flight training menu</a></li></ul></div>
+<div class="author-box"><b>About the author</b><p>Chen Xinxu, editor of Nong Feifei. I have been tracking the training system and field practice of agricultural drones in Taiwan for a long time, paying attention to the two things of "how the system is implemented and how the technology is taught." This article is compiled based on the public course materials of the training unit, the relevant documents and question banks of the Civil Aviation Administration of China’s operating certificates, and does not constitute examination or investment advice.</p></div>
+<nav class="prevnext"><a class="pn-prev" href="aviation-weather.html"><span>Previous article</span>Wind shear, microburst airflow and low-altitude turbulence: seven key points in meteorological examination questions</a><a class="pn-next" href="emergency-procedures.html"><span>Next article</span>What to do if power fails: Judgment of drift ratio and preventive emergency landing</a></nav>
+</div></div></main>
+<footer class="site-footer">
+  <div class="footer-in">
+    <div class="footer-brand">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#2E7A58"/><path d="M9 22h22" stroke="#E5EFE9" stroke-width="2.4" stroke-linecap="round"/><circle cx="9.5" cy="19" r="3.4" fill="none" stroke="#E5EFE9" stroke-width="2"/><circle cx="9.5" cy="25" r="3.4" fill="none" stroke="#E5EFE9" stroke-width="2"/><circle cx="30.5" cy="19" r="3.4" fill="none" stroke="#E5EFE9" stroke-width="2"/><circle cx="30.5" cy="25" r="3.4" fill="none" stroke="#E5EFE9" stroke-width="2"/></svg>
+      <p>Traditional Chinese knowledge base from field to sky, focusing on agricultural drone technology, agricultural industry chain and daily applications. The content is marked with the author and updated date, and is based on verifiable public information to continuously enhance the credibility of E-E-A-T.</p>
+    </div>
+    <div><h4>Get to know this site</h4><ul>
+      <li><a href="../../about.html">about Us</a></li>
+
+      <li><a href="../../services.html">Xiaofei Chuxing</a></li>
+      <li><a href="../../contact.html">Contact us</a></li>
+      <li><a href="../../sitemap.html">Knowledge base directory</a></li>
+    </ul></div>
+    <div><h4>important documents</h4><ul>
+      <li><a href="../../privacy.html">privacy policy</a></li>
+      <li><a href="../../disclaimer.html">Disclaimer</a></li>
+      <li><a href="../../terms.html">terms of use</a></li>
+    </ul></div>
+    <div><h4>seven pillars</h4><ul>
+      <li><a href="../../tech.html">drone technology</a></li>
+      <li><a href="../../agri.html">Agricultural industry chain</a></li>
+      <li><a href="../../life.html">Drones and life</a></li>
+      <li><a href="../../reg.html">regulatory security costs</a></li>
+      <li><a href="../../future.html">Sustainable future</a></li>
+      <li><a href="../../resources.html">Case resources</a></li><li><a href="../../practice.html">Practical theme area</a></li>
+    </ul></div>
+  </div>
+    <div class="footer-search"><div class="search-wrap"><input class="search-input" type="search" placeholder="Search site…" autocomplete="off" aria-label="Site search"><div class="search-results" hidden></div></div></div>
+  <div class="footer-bottom">
+    <span>© <span id="yr">2026</span> Nong Feifei LipoSow · The knowledge is compiled for reference only. Please follow the regulations of the competent authority before operation.</span>
+    
+  </div>
+<a class="line-float" href="https://line.me/ti/p/g-FTLSqJAR" target="_blank" rel="noopener" aria-label="Join LINE official account"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.1 4.2C8.4 4.2 4.6 7.4 4.6 11.3c0 3.7 3.4 6.8 8 7.3.3.1.8.3.7.7l-.2 1c-.1.3 0 .7.4.6 2.8-1.6 5-4.2 5.9-6.2.3-1 .5-2 .5-3.4 0-3.8-3.8-6.1-7.8-6.1zm-6 7.2h1.9c.2 0 .3-.2.3-.4V7.7c0-.2-.1-.4-.3-.4H7.1c-.2 0-.4.2-.4.4v3.3c0 .2.2.4.4.4zm1.2-3.1h-1v-1h1v1zm2.9 3.1c.2 0 .4-.2.4-.4V7.7c0-.2-.1-.4-.4-.4h-1.9c-.2 0-.3.2-.3.4v3.3c0 .2.1.4.3.4h1.9zm-1.2-3.1h-1v-1h1v1zm4.3 3.1c.2 0 .3-.2.3-.4V7.7c0-.2-.1-.4-.3-.4h-1.9c-.2 0-.4.2-.4.4v3.3c0 .2.2.4.4.4h1.9zm-1.2-3.1h-1v-1h1v1zm2.9.6c.2 0 .4-.2.4-.4v-2.2c0-.2-.2-.4-.4-.4h-1.9c-.2 0-.4.2-.4.4v2.2c0 .2.2.4.4.4h1.9z"/></svg><span>LINE official account</span></a>
+</footer>
+<script src="../../assets/js/lead.js?v=20261220a"></script>
+<script src="../../assets/js/site.js?v=20261220c"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "site": "Nong Xiangzhi LipoSow latest articles",
+  "updated": "2026-11-03",
+  "articles": [
+    {
+      "id": "drone-future-trend",
+      "title": "What is the future development trend of agricultural drones? A complete analysis of AI autonomy, sensor fusion, low-altitude industry and local challenges",
+      "url": "drone-future-trend.html",
+      "date": "2026-11-03",
+      "category": "Industry trends",
+      "tags": [
+        "Industry trends",
+        "AI",
+        "drone"
+      ],
+      "excerpt": "Agricultural drones are no longer just spraying tools! Analyze the six major trends of AI edge computing, sensor payload integration, power evolution, swarm flight, cloud platform and service model. It also dismantles the opportunities and bottlenecks of local agriculture in Taiwan and provides practical suggestions to farmers.",
+      "lead": "Agricultural drones are no longer just \"spraying machines\".",
+      "image": "/img/blog-drone-future.webp",
+      "alt": "Agricultural drones are combined with AI sensors to operate autonomously in hillside orchards in Taiwan and are remotely connected to the agricultural cloud platform."
+    },
+    {
+      "id": "drone-buy-guide",
+      "title": "How to choose agricultural drones? A complete guide to self-use/acquisition procurement｜Understand budget, model, subsidies, and risks at once",
+      "url": "drone-buy-guide.html",
+      "date": "2026-11-03",
+      "category": "Drone procurement",
+      "tags": [
+        "Drone procurement",
+        "agricultural drone",
+        "Plant protection machine"
+      ],
+      "excerpt": "When buying an agricultural drone, don’t just look at the medicine box capacity! Dismantling different needs for personal use and accepting cases, comparison of model specifications, hidden budgets, Taiwan subsidy application conditions, pre-purchase checklist, and comparison of three modes: new phone/second-hand phone/rental phone.",
+      "lead": "When buying an agricultural drone, don’t just look at how many liters the medicine tank holds!",
+      "image": "/img/blog-drone-buy.webp",
+      "alt": "Agricultural drone models are placed on farmland, and farmers compare model information"
+    },
+    {
+      "id": "caa-drone-license",
+      "title": "How to take the Civil Aviation Administration of China’s Remote Control Drone Operation Certificate? Complete guide to the December 2024 version of flowcharts in vernacular",
+      "url": "caa-drone-license.html",
+      "date": "2026-11-03",
+      "category": "Admission test guide",
+      "tags": [
+        "Examination",
+        "Operation certificate",
+        "Civil Aviation Administration"
+      ],
+      "excerpt": "If you want to use drones for agricultural spraying, surveying and mapping, or commercial flights, the first step is almost always to \"get an operator's license first.\" This article uses plain language to break down the December 2024 Civil Aviation Administration exam flow chart and explain clearly: from subject written examinations, purpose classification, technical subject practical tests, to the certification duration and certification model specifications for promotion from basic level to advanced level.",
+      "lead": "If you want to use drones for agricultural spraying, surveying and mapping, or commercial flights, the first step is almost always to \"get an operator's license first.\"",
+      "image": "/img/blog-caa-drone.webp",
+      "alt": "Aerial photography of drones carrying out smart agricultural operations over farmland"
+    }
+  ]
+}

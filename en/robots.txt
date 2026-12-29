@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# The products on this site are at https://331.today/shop (unified receipt)

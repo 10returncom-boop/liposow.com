@@ -1,5 +1,5 @@
 /* ============================================================
-   AgriSky 農翔誌 — 全站共用互動
+   AgriSky 農飛飛 — 全站共用互動
    MegaMenu、行動版選單、文章目錄平滑捲動、年份、進度條
    ============================================================ */
 (function(){
@@ -71,45 +71,6 @@
     });
     drawer.querySelectorAll('.dl a').forEach(function(a){
       a.addEventListener('click', function(){ setDrawer(false); });
-    });
-  }
-
-  /* ---- 行動版 Drawer：七大支柱可折疊（預設收合，當前分類自動展開） ---- */
-  if(drawer){
-    var curFile = (location.pathname.split('/').pop() || 'index.html');
-    try{ curFile = decodeURIComponent(curFile); }catch(err){}
-    Array.prototype.forEach.call(drawer.querySelectorAll('.dl > li'), function(li){
-      var sub = li.querySelector(':scope > ul.sub');
-      if(!sub) return;
-      var head = li.querySelector(':scope > a');
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'dg-tog';
-      btn.setAttribute('aria-expanded', 'false');
-      btn.setAttribute('aria-label', (head ? head.textContent.replace('▾','').trim() : '分類') + '：展開子項目');
-      li.classList.add('grp', 'closed');
-      li.insertBefore(btn, sub);
-      function setOpen(open){
-        li.classList.toggle('closed', !open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-      var here = !!(head && head.getAttribute('href') === curFile);
-      Array.prototype.forEach.call(sub.querySelectorAll('a'), function(a){
-        var h = (a.getAttribute('href') || '').split('#')[0];
-        if(h === curFile) here = true;
-      });
-      // 系列頁（如 tech-uav-flight）不在抽屜清單內時，用檔名前綴對回所屬分類
-      if(!here && head){
-        var headKey = (head.getAttribute('href') || '').split('/').pop().replace('.html','');
-        var curKey = curFile.replace('.html','');
-        if(headKey && headKey !== 'index' && curKey !== 'index' && curKey.indexOf(headKey) === 0) here = true;
-      }
-      if(here) setOpen(true);
-      btn.addEventListener('click', function(e){
-        e.preventDefault();
-        e.stopPropagation();
-        setOpen(li.classList.contains('closed'));
-      });
     });
   }
 

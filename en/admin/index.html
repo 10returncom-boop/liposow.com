@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store backend management system｜Orders, cash flow, logistics and reconciliation</title>
+<meta name="description" content="331 station group store backend: order inquiry, cash flow switch, logistics shipment, overdue cleanup and CSV reconciliation export.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230f1b2d'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23e9b949' font-family='sans-serif'>shop</text></svg>">
+<style>
+:root{
+  --bg:#f4f6fa; --panel:#ffffff; --ink:#0f1b2d; --ink2:#42506b; --line:#dfe5ef;
+  --brand:#0f1b2d; --accent:#e9b949; --ok:#12805c; --warn:#b26a00; --bad:#b42318;
+  --radius:14px; --shadow:0 1px 2px rgba(15,27,45,.06), 0 8px 24px rgba(15,27,45,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+  font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+button,input,select,textarea{font-family:inherit;font-size:inherit}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;
+  color:var(--ink);padding:9px 14px;border-radius:10px;cursor:pointer;transition:.15s;
+  font-weight:600;white-space:nowrap;
+}
+.btn:hover{border-color:#b9c4d6;transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn-primary:hover{background:#1b2c46;border-color:#1b2c46}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:#3a2b00}
+.btn-danger{background:#fff;border-color:#f0c2bc;color:var(--bad)}
+.btn-sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.input,select,textarea{
+  width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);
+}
+.input:focus,select:focus,textarea:focus{outline:2px solid #cfe0ff;border-color:#8fb6f5}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.muted{color:var(--ink2)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.8}
+.tag-ok{background:#e6f6ef;color:var(--ok)}
+.tag-warn{background:#fff3e0;color:var(--warn)}
+.tag-bad{background:#fdecea;color:var(--bad)}
+.tag-idle{background:#eef1f6;color:#5b6a83}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+
+/* ---------- ---------- */
+#gate{
+  position:fixed;inset:0;background:linear-gradient(160deg,#0f1b2d,#1d3457);
+  display:flex;align-items:center;justify-content:center;padding:24px;z-index:50;
+}
+#gate .box{background:#fff;border-radius:18px;padding:28px;width:100%;max-width:420px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+#gate h1{font-size:20px;margin:0 0 6px}
+#gate p{margin:0 0 18px;color:var(--ink2);font-size:14px}
+#gate .hint{margin-top:14px;font-size:12.5px;color:var(--ink2);background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+
+/* ---------- ---------- */
+header.top{
+  position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.top-inner{max-width:1280px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
+.logo .dot{width:10px;height:10px;border-radius:3px;background:var(--accent);display:inline-block}
+.site{font-size:13px;color:var(--ink2)}
+.spacer{flex:1}
+main{max-width:1280px;margin:0 auto;padding:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:8px 14px;border-radius:10px;border:1px solid transparent;background:#fff;cursor:pointer;font-weight:700;color:var(--ink2)}
+.tab.on{background:var(--brand);color:#fff}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.kpi{padding:16px 18px}
+.kpi .label{font-size:12.5px;color:var(--ink2);font-weight:600}
+.kpi .value{font-size:26px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12px;color:var(--ink2)}
+
+section.hide{display:none}
+
+/* ---------- ---------- */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;padding:14px 16px}
+.toolbar > div{min-width:150px}
+.toolbar label{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:13.5px}
+th{font-size:12.5px;color:var(--ink2);text-transform:none;background:#fbfcfe;position:sticky;top:0}
+tr.row{cursor:pointer}
+tr.row:hover{background:#f7faff}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.empty{padding:36px;text-align:center;color:var(--ink2)}
+
+/* ---------- ---------- */
+.detail-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid var(--line)}
+.detail-body{padding:16px 18px;display:grid;gap:18px}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;font-size:13.5px}
+.kv b{color:var(--ink2);font-weight:700}
+.items{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.items .it{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.items .it:last-child{border-bottom:0}
+.totals{display:flex;justify-content:space-between;font-weight:800;padding:10px 12px;background:#fbfcfe;border-top:1px solid var(--line)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- ---------- */
+.gws{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.gw{padding:16px 18px;display:grid;gap:10px}
+.gw h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gw .row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.switch{position:relative;width:52px;height:28px;flex:0 0 auto}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#dbe2ec;border-radius:999px;transition:.2s;cursor:pointer}
+.slider::before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch input:checked + .slider{background:var(--ok)}
+.switch input:checked + .slider::before{transform:translateX(24px)}
+.switch input:disabled + .slider{opacity:.45;cursor:not-allowed}
+
+/* ---------- ---------- */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:grid;gap:8px}
+.toast{background:#0f1b2d;color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.bad{background:#7c1d12}
+.toast.ok{background:#0d5c43}
+@media (max-width:700px){
+  .kv{grid-template-columns:1fr}
+  th:nth-child(3),td:nth-child(3),th:nth-child(5),td:nth-child(5){display:none}
+}
+</style>
+<link rel="canonical" href="https://liposow.com/en/admin/">
+<!-- LANGPAIR:S -->
+<link rel="alternate" hreflang="zh-Hant" href="https://liposow.com/admin/">
+<link rel="alternate" hreflang="en" href="https://liposow.com/en/admin/">
+<link rel="alternate" hreflang="x-default" href="https://liposow.com/admin/">
+<!-- LANGPAIR:E -->
+<style id='lx-switch-css'>.lx-switch{display:inline-flex;align-items:center;align-self:center;flex:0 0 auto;order:9999;height:1.9em;margin-left:10px;padding-left:10px;border-left:1px solid rgba(128,128,128,.42);color:inherit;opacity:.82;font-family:inherit;font-size:14px;font-weight:inherit;letter-spacing:.1em;line-height:1;text-decoration:none;white-space:nowrap}.lx-switch:hover,.lx-switch:focus-visible{opacity:1}@media(max-width:640px){.lx-switch{margin-left:6px;padding-left:6px;font-size:12px}}header nav{min-width:0;flex-shrink:1}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="liposow-roundfont-link" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet"><style id="liposow-round-font">:root{--sans:"Huninn","jf-openhuninn","M PLUS Rounded 1c","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif!important;--serif:"Huninn","jf-openhuninn","Noto Serif TC","Songti TC",serif!important}body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,.btn,.nav-inner a,.header-cta,.header-lang,.brand,.footer-in a,.footer-in h4{font-family:"Huninn","jf-openhuninn","M PLUS Rounded 1c","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif!important}h1,h2,h3,h4{font-weight:700;letter-spacing:.01em}</style><style id="liposow-en-header-fit">html[lang="en"] .site-header .nav-inner{gap:8px}html[lang="en"] .site-header .brand{flex:0 0 auto}html[lang="en"] .site-header .brand .bt b{font-size:.88rem;line-height:1.15;white-space:nowrap}html[lang="en"] .main-nav{min-width:0;flex:1 1 auto;justify-content:flex-start;gap:0}html[lang="en"] .main-nav .nav-item>a{font-size:.72rem;padding:0 3px;white-space:nowrap;letter-spacing:-.01em}html[lang="en"] .main-nav .nav-item>a .caret{font-size:.55rem;margin-left:2px}html[lang="en"] .search-wrap .search-input{width:120px;font-size:.78rem}html[lang="en"] .header-cta{font-size:.8rem;padding:0 14px}@media(max-width:1200px){html[lang="en"] .main-nav .nav-item>a{font-size:.72rem}}</style><style id="liposow-en-zh-pill">.site-header .lx-switch{display:inline-flex;align-items:center;height:34px;padding:0 14px;margin-left:8px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green-700);font-weight:700;font-size:.82rem;text-decoration:none;white-space:nowrap;box-shadow:0 2px 8px rgba(27,42,35,.06);flex:0 0 auto}.site-header .lx-switch:hover{background:#EEF5F1;border-color:var(--green-600)}.footer-search{max-width:560px;margin:0 auto 24px;padding:0 22px;width:100%}.footer-search .search-wrap{display:flex!important;position:relative;margin:0}.footer-search .search-input{width:100%;background:rgba(255,255,255,.96);border-color:rgba(255,255,255,.35)}.footer-search .search-results{left:0;right:auto}</style></head>
+<body>
+
+
+
+
+
+
+
+<!-- sessionStorage -->
+<div id="gate">
+  <div class="box">
+    <h1>Store backend login</h1>
+    <p>Please enter the administrative token (ADMIN_TOKEN) of this site.</p>
+    <input class="input mono" id="tokenInput" type="password" placeholder="Attach a management wand" autocomplete="off" spellcheck="false">
+    <div style="height:12px"></div>
+    <button class="btn btn-primary" id="loginBtn" style="width:100%;justify-content:center">Enter the background</button>
+    <div class="hint">
+      This is<b>backend scepter</b>, not the website password; all APIs on this site are verified by this.<br>
+      If you forget, go to Cloudflare Pages Project → Settings → Environment variables to check <span class="mono">ADMIN_TOKEN</span>。
+    </div>
+  </div>
+</div>
+
+<header class="top">
+<!-- LANGSW:S --><a class="lx-switch" href="../../index.html" hreflang="zh-Hant" lang="zh-Hant" aria-label="切換為中文" title="切換為中文">中文</a><!-- LANGSW:E -->
+
+
+
+  <div class="top-inner">
+    <div class="logo"><span class="dot"></span> Store backstage</div>
+    <span class="site mono" id="siteLabel">—</span>
+    <span id="saleBadge" class="tag tag-idle">Reading</span>
+    <div class="spacer"></div>
+    <button class="btn btn-sm" id="refreshBtn">refresh</button>
+    <button class="btn btn-sm" id="logoutBtn">Sign out</button>
+  </div>
+
+
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="tab on" data-tab="dash">Dashboard</button>
+    <button class="tab" data-tab="orders">Order management</button>
+    <button class="tab" data-tab="gateways">Cash flow settings</button>
+    <button class="tab" data-tab="maint">Overdue and Maintenance</button>
+  </div>
+
+  <!-- -->
+  <section id="tab-dash">
+    <div class="grid kpis" id="kpis"></div>
+    <div style="height:14px"></div>
+    <div class="card">
+      <div class="detail-head"><strong>recent orders</strong><span class="muted" style="font-size:13px">Click on a column to see details</span></div>
+      <div id="recentWrap"><div class="empty">loading…</div></div>
+    </div>
+  </section>
+
+  <!-- -->
+  <section id="tab-orders" class="hide">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <label>Order status</label>
+          <select id="fStatus">
+            <option value="">all</option>
+            <option value="pending">Pending payment</option>
+            <option value="await_atm">Waiting for ATM transfer</option>
+            <option value="await_cvs">Waiting for supermarket payment</option>
+            <option value="paid">paid</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Canceled</option>
+            <option value="refunded">Refunded</option>
+            <option value="inquiry">To be quoted</option>
+          </select>
+        </div>
+        <div>
+          <label>start date</label>
+          <input class="input" id="fSince" type="date">
+        </div>
+        <div>
+          <label>Maximum number of transactions</label>
+          <select id="fLimit">
+            <option>50</option><option selected>100</option><option>200</option><option>500</option>
+          </select>
+        </div>
+        <div style="min-width:200px;flex:1">
+          <label>Search (order number/name/mobile phone/store)</label>
+          <input class="input" id="fQ" placeholder="Example: SK261112 or 0912">
+        </div>
+        <button class="btn btn-primary" id="queryBtn">Query</button>
+        <button class="btn" id="csvBtn">Export CSV</button>
+      </div>
+      <div id="ordersWrap"><div class="empty">loading…</div></div>
+    </div>
+  </section>
+
+  <!-- -->
+  <section id="tab-gateways" class="hide">
+    <div class="card" style="padding:16px 18px;margin-bottom:14px">
+      <strong>Independent switch for each cash flow</strong>
+      <div class="muted" style="font-size:13px;margin-top:6px">
+        The switch exists D1. After it is turned off, the cash flow will not appear on the checkout page, and orders cannot be placed even if the front-end button is still there. The modes (test/live) are independent and do not affect each other.
+        The cash flow marked "Skeleton Only" does not have a merchant key, and hard opening will be blocked by the backend with a 501.
+      </div>
+    </div>
+    <div class="grid gws" id="gwWrap"></div>
+  </section>
+
+  <!-- -->
+  <section id="tab-maint" class="hide">
+    <div class="card">
+      <div class="detail-head">
+        <strong>Overdue payment clearance</strong>
+        <div class="spacer"></div>
+        <button class="btn btn-accent" id="runMaintBtn">Perform cleanup now</button>
+      </div>
+      <div style="padding:14px 18px" class="muted">
+        Orders that have not been paid beyond the payment deadline after picking up an ATM/supermarket account will be changed to "Cancelled" and written into the event.
+        Pages Functions does not have a scheduler. It is recommended to use an external scheduler to call this API every 15 minutes.
+      </div>
+      <div id="maintWrap"><div class="empty">loading…</div></div>
+    </div>
+  </section>
+
+  <!-- -->
+  <div id="detailCard" class="card hide" style="margin-top:16px">
+    <div class="detail-head">
+      <strong id="dTitle">Order details</strong>
+      <span id="dStatus" class="tag tag-idle">—</span>
+      <div class="spacer"></div>
+      <button class="btn btn-sm" id="dClose">closure</button>
+    </div>
+    <div class="detail-body" id="dBody"></div>
+  </div>
+</main>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var API = '/shop/api';
+  var token = sessionStorage.getItem('shop_admin_token') || '';
+  var state = { orders: [], gateways: [], settings: null, detail: null };
+
+  /* ---------------- ---------------- */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function money(n){
+    var v = Number(n || 0);
+    return v.toLocaleString('zh-TW');
+  }
+  function toast(msg, kind){
+    var d = document.createElement('div');
+    d.className = 'toast' + (kind ? ' ' + kind : '');
+    d.textContent = msg;
+    $('toast').appendChild(d);
+    setTimeout(function(){ d.remove(); }, 3800);
+  }
+  function fmtTime(s){
+    if (!s) return '—';
+    var d = new Date(s);
+    if (isNaN(d)) return String(s);
+    var p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function statusTag(status){
+    var map = {
+      paid:['paid','tag-ok'], shipped:['shipped','tag-ok'], delivered:['delivered','tag-ok'],
+      pending:['pending payment','tag-warn'], await_atm:['pending ATM','tag-warn'], await_cvs:['pending supermarket','tag-warn'],
+      inquiry:['To be quoted','tag-idle'], canceled:['Cancelled','tag-bad'], refunded:['Refunded','tag-idle'],
+      failed:['Payment failed','tag-bad']
+    };
+    var m = map[status] || [status || '—', 'tag-idle'];
+    return '<span class="tag ' + m[1] + '">' + esc(m[0]) + '</span>';
+  }
+
+  /* ---------------- API ---------------- */
+  function api(path, opt){
+    opt = opt || {};
+    var headers = {'Content-Type':'application/json'};
+    if (token) headers['x-admin-token'] = token;
+    return fetch(API + path, {
+      method: opt.method || 'GET',
+      headers: headers,
+      body: opt.body ? JSON.stringify(opt.body) : undefined,
+      cache: 'no-store'
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(j){
+        if (res.status === 401 || res.status === 503) {
+          if (res.status === 401) lockGate('The scepter is incorrect or expired, please re-enter.');
+          throw new Error(j.error || ('HTTP ' + res.status));
+        }
+        if (!res.ok || j.ok === false) throw new Error(j.error || ('HTTP ' + res.status));
+        return j;
+      });
+    });
+  }
+
+  function lockGate(msg){
+    token = '';
+    sessionStorage.removeItem('shop_admin_token');
+    $('gate').style.display = 'flex';
+    if (msg) toast(msg, 'bad');
+  }
+
+  /* ---------------- ---------------- */
+  $('loginBtn').addEventListener('click', function(){
+    var v = $('tokenInput').value.trim();
+    if (!v) { toast('Please attach the management token first', 'bad'); return; }
+    token = v;
+    sessionStorage.setItem('shop_admin_token', v);
+    boot();
+  });
+  $('tokenInput').addEventListener('keydown', function(e){
+    if (e.key === 'Enter') $('loginBtn').click();
+  });
+  $('logoutBtn').addEventListener('click', function(){
+    lockGate('');
+    $('tokenInput').value = '';
+    $('gate').style.display = 'flex';
+  });
+
+  /* ---------------- ---------------- */
+  function boot(){
+    loadSettings().then(function(){
+      $('gate').style.display = 'none';
+      return Promise.all([loadOrders(), loadMaint()]);
+    }).then(function(){
+      refreshRecent();
+    }).catch(function(e){
+      if (!token) return;
+      toast('Loading failed:' + e.message, 'bad');
+    });
+  }
+
+  function loadSettings(){
+    return api('/admin/settings').then(function(j){
+      state.settings = j;
+      $('siteLabel').textContent = location.host + '｜' + (j.baseUrl || '');
+      var b = $('saleBadge');
+      if (j.isSaleOpen) { b.className = 'tag tag-ok'; b.textContent = 'On sale'; }
+      else { b.className = 'tag tag-bad'; b.textContent = 'Sale has been suspended'; }
+      state.gateways = j.gateways || [];
+      renderGateways();
+    });
+  }
+
+  /* ---------------- ---------------- */
+  function loadOrders(){
+    var q = [];
+    var status = $('fStatus').value, since = $('fSince').value, limit = $('fLimit').value;
+    if (status) q.push('status=' + encodeURIComponent(status));
+    if (since) q.push('since=' + encodeURIComponent(since));
+    q.push('limit=' + encodeURIComponent(limit || 100));
+    return api('/admin/orders?' + q.join('&')).then(function(j){
+      state.orders = j.orders || [];
+      renderOrders(state.orders);
+      renderKpis(state.orders);
+    });
+  }
+
+  function renderKpis(list){
+    var count = list.length;
+    var total = 0, paidCnt = 0, waitCnt = 0, shipCnt = 0;
+    list.forEach(function(o){
+      total += Number(o.totals && o.totals.total || 0);
+      if (o.status === 'paid') paidCnt++;
+      if (o.status === 'pending' || o.status === 'await_atm' || o.status === 'await_cvs') waitCnt++;
+      if (o.status === 'shipped' || o.status === 'delivered') shipCnt++;
+    });
+    var kpis = [
+      ['Number of orders on this page', count, 'upper limit' + ($('fLimit').value || 100) + 'pen'],
+      ['Total amount of this page', 'NT$' + money(total), 'including unpaid'],
+      ['paid', paidCnt, 'can be shipped'],
+      ['Pending payment/Pending payment', waitCnt, 'Pay attention to the payment deadline'],
+      ['shipped/delivered', shipCnt, 'logistics in progress']
+    ];
+    $('kpis').innerHTML = kpis.map(function(k){
+      return '<div class="card kpi"><div class="label">' + esc(k[0]) + '</div>' +
+             '<div class="value">' + esc(k[1]) + '</div><div class="sub">' + esc(k[2]) + '</div></div>';
+    }).join('');
+  }
+
+  function ordersTable(list, compact){
+    if (!list.length) return '<div class="empty">No matching orders</div>';
+    var head = '<tr><th>Order number</th><th>Setup time</th><th>state</th>' +
+               (compact ? '' : '<th>Recipient/store</th>') +
+               '<th>Payment</th><th>logistics</th><th class="num">Amount</th></tr>';
+    var rows = list.map(function(o){
+      var pay = (o.payment && o.payment.gateway ? o.payment.gateway : 'ecpay') + ' / ' + ((o.payment && o.payment.method) || '');
+      var ship = (o.shipping && o.shipping.statusLabel) || 'Not scheduled';
+      return '<tr class="row" data-no="' + esc(o.orderNo) + '">' +
+        '<td class="mono">' + esc(o.orderNo) + '</td>' +
+        '<td class="muted">' + esc(fmtTime(o.createdAt)) + '</td>' +
+        '<td>' + statusTag(o.status) + '</td>' +
+        (compact ? '' : '<td>' + esc(o.receiver && o.receiver.name || '') + '<div class="muted" style="font-size:12px">' + esc(o.addressText || '') + '</div></td>') +
+        '<td class="muted" style="font-size:12.5px">' + esc(pay) + '</td>' +
+        '<td class="muted" style="font-size:12.5px">' + esc(ship) + (o.logistics && o.logistics.no ? '<div class="mono" style="font-size:12px">' + esc(o.logistics.no) + '</div>' : '') + '</td>' +
+        '<td class="num">' + money(o.totals && o.totals.total) + '</td>' +
+      '</tr>';
+    }).join('');
+    return '<div style="overflow:auto"><table>' + head + rows + '</table></div>';
+  }
+
+  function renderOrders(list){
+    $('ordersWrap').innerHTML = ordersTable(list, false);
+    bindRows($('ordersWrap'));
+  }
+
+  function bindRows(wrap){
+    Array.prototype.forEach.call(wrap.querySelectorAll('tr.row'), function(tr){
+      tr.addEventListener('click', function(){ openDetail(tr.getAttribute('data-no')); });
+    });
+  }
+
+  function refreshRecent(){
+    api('/admin/orders?limit=8').then(function(j){
+      var list = j.orders || [];
+      $('recentWrap').innerHTML = ordersTable(list, true);
+      bindRows($('recentWrap'));
+    }).catch(function(e){
+      $('recentWrap').innerHTML = '<div class="empty">' + esc(e.message) + '</div>';
+    });
+  }
+
+  /* ---------------- ---------------- */
+  function openDetail(orderNo){
+    api('/admin/ship?orderNo=' + encodeURIComponent(orderNo)).then(function(j){
+      state.detail = j;
+      renderDetail(j.order, j.shipments || []);
+      $('detailCard').classList.remove('hide');
+      $('detailCard').scrollIntoView({behavior:'smooth', block:'start'});
+    }).catch(function(e){ toast('Failed to read details:' + e.message, 'bad'); });
+  }
+
+  function renderDetail(o, shipments){
+    var r = {};
+    try { r = JSON.parse(o.receiver_json || '{}'); } catch (e) { r = {}; }
+    var items = [];
+    try { items = JSON.parse(o.items_json || '[]'); } catch (e) { items = []; }
+
+    $('dTitle').textContent = o.order_no;
+    $('dStatus').outerHTML = statusTag(o.status).replace('<span class="tag', '<span id="dStatus" class="tag');
+
+    var html = '';
+    html += '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">';
+    html += '<div class="kv">' +
+      '<b>Setup time</b><span>' + esc(fmtTime(o.created_at)) + '</span>' +
+      '<b>recipient</b><span>' + esc(r.name || '') + '</span>' +
+      '<b>cell phone</b><span class="mono">' + esc(r.phone || '') + '</span>' +
+      '<b>Email</b><span>' + esc(r.email || '') + '</span>' +
+      '<b>LINE</b><span>' + esc(r.line || '—') + '</span>' +
+      '<b>Receiving address</b><span>' + esc(o.address_text || '') + '</span>' +
+      '<b>Logistics method</b><span>' + esc(o.ship_method_name || o.ship_method || '') + '</span>' +
+      '<b>store code</b><span class="mono">' + esc(o.store_id || '—') + '</span>' +
+      '<b>Customer remarks</b><span>' + esc(o.note || '—') + '</span>' +
+      '</div>';
+
+    html += '<div class="kv">' +
+      '<b>Cash flow merchant</b><span>' + esc(o.gateway || 'ecpay') + '</span>' +
+      '<b>subpayment</b><span>' + esc(o.sub_payment || o.payment_method || '') + '</span>' +
+      '<b>Transaction number</b><span class="mono">' + esc(o.provider_trade_no || o.ecpay_trade_no || '—') + '</span>' +
+      '<b>payment time</b><span>' + esc(fmtTime(o.paid_at)) + '</span>' +
+      '<b>Payment deadline</b><span>' + esc(fmtTime(o.expire_at || o.expire_date)) + '</span>' +
+      '<b>ATM account number</b><span class="mono">' + esc(o.va_account || '—') + '</span>' +
+      '<b>Supermarket code</b><span class="mono">' + esc(o.payment_no || '—') + '</span>' +
+      '<b>handling fee</b><span>' + esc((Number(o.fee_rate || 0) * 100).toFixed(2) + '% / NT$' + money(o.fee_amount)) + '</span>' +
+      '<b>Logistics order number</b><span class="mono">' + esc(o.logistics_no || '—') + '</span>' +
+      '<b>Shipping time</b><span>' + esc(fmtTime(o.shipped_at)) + '</span>' +
+      '<b>return the goods</b><span>' + esc((o.return_status || '—') + ' ' + (o.return_no || '') + ' ' + (o.return_reason || '')) + '</span>' +
+      '<b>Internal remarks</b><span>' + esc(o.admin_note || '—') + '</span>' +
+      '</div></div>';
+
+    html += '<div class="items">' + (items.length ? items.map(function(it){
+      return '<div class="it"><div>' + esc(it.name) + (it.optionLabel ? '<span class="muted">／' + esc(it.optionLabel) + '</span>' : '') +
+             '<div class="muted mono" style="font-size:12px">' + esc(it.sku) + ' × ' + esc(it.qty) + '</div></div>' +
+             '<div class="num">NT$' + money(Number(it.price) * Number(it.qty)) + '</div></div>';
+    }).join('') : '<div class="it"><span class="muted">No details</span></div>') +
+    '<div class="totals"><span>total</span><span>NT$' + money(o.amount) + '</span></div></div>';
+
+    html += '<div class="actions" id="dActions"></div>';
+    if (shipments.length) {
+      html += '<div class="kv" style="grid-template-columns:120px 1fr">' +
+        '<b>Logistics records</b><span>' + shipments.map(function(s){
+          return esc((s.provider || '') + '|' + (s.status || '') + '|' + (s.tracking_no || '') + '|' + fmtTime(s.created_at)) + (s.error ? '|Error: ' + esc(s.error) : '');
+        }).join('<br>') + '</span></div>';
+    }
+
+    $('dBody').innerHTML = html;
+    renderActions(o);
+  }
+
+  function renderActions(o){
+    var canShip = ['paid'].indexOf(o.status) >= 0;
+    var canTrack = ['paid', 'shipped'].indexOf(o.status) >= 0;
+    var canDone = o.status === 'shipped';
+    var canCancel = ['pending', 'await_atm', 'await_cvs', 'paid', 'failed'].indexOf(o.status) >= 0;
+    var canRefund = ['paid', 'shipped', 'delivered'].indexOf(o.status) >= 0;
+    var canReturn = ['shipped', 'delivered'].indexOf(o.status) >= 0;
+
+    var btns = [];
+    btns.push('<button class="btn btn-sm btn-primary" data-act="create_label"' + (canShip ? '' : ' disabled') + '>Create logistics order</button>');
+    btns.push('<button class="btn btn-sm" data-act="set_tracking"' + (canTrack ? '' : ' disabled') + '>Backfill logistics order number</button>');
+    btns.push('<button class="btn btn-sm btn-accent" data-act="mark_shipped"' + (canShip || canTrack ? '' : ' disabled') + '>Mark shipped</button>');
+    btns.push('<button class="btn btn-sm" data-act="mark_delivered"' + (canDone ? '' : ' disabled') + '>Mark delivered</button>');
+    btns.push('<button class="btn btn-sm" data-act="mark_returned"' + (canReturn ? '' : ' disabled') + '>Log in to return</button>');
+    btns.push('<button class="btn btn-sm" data-act="note">write notes</button>');
+    btns.push('<button class="btn btn-sm btn-danger" data-act="cancel_order"' + (canCancel ? '' : ' disabled') + '>Cancel order</button>');
+    btns.push('<button class="btn btn-sm btn-danger" data-act="refund_order"' + (canRefund ? '' : ' disabled') + '>Refund (change account)</button>');
+
+    var wrap = $('dActions');
+    wrap.innerHTML = btns.join('');
+    Array.prototype.forEach.call(wrap.querySelectorAll('button[data-act]'), function(b){
+      b.addEventListener('click', function(){ doAction(o.order_no, b.getAttribute('data-act')); });
+    });
+  }
+
+  function doAction(orderNo, action){
+    var body = {orderNo: orderNo, action: action};
+    if (action === 'create_label') {
+      if (!confirm('Do you want to create a logistics order for ' + orderNo + '? (When the logistics API is not activated, it will be recorded as manual mode)')) return;
+    } else if (action === 'set_tracking') {
+      var t = prompt('Please enter the logistics order number (you can directly paste the tracking number given by the logistics provider)');
+      if (!t) return;
+      body.trackingNo = t.trim();
+    } else if (action === 'mark_shipped') {
+      var t2 = prompt('Logistics order number (can be left blank, use the existing order number)', state.detail && state.detail.order ? (state.detail.order.logistics_no || '') : '');
+      if (t2 === null) return;
+      body.trackingNo = t2.trim();
+      if (!confirm('A notification letter will be sent after the mark has been shipped (if RESEND_API_KEY has been set). Are you sure?')) return;
+    } else if (action === 'mark_delivered') {
+      if (!confirm('Confirm mark ' + orderNo + 'Delivered?')) return;
+    } else if (action === 'mark_returned') {
+      body.reason = prompt('Reason for return (e.g.: wrong size/product defect)') || '';
+      body.returnNo = prompt('Return order number (can be left blank)') || '';
+      body.logisticsCancel = confirm('Do the orders from the logistics provider also need to be canceled? (Confirm=yes)');
+    } else if (action === 'note') {
+      body.adminNote = prompt('Internal remarks (cannot be seen by customers)') || '';
+      body.logisticsNote = prompt('Logistics remarks (shipped to logistics provider)') || '';
+      if (!body.adminNote && !body.logisticsNote) return;
+    } else if (action === 'cancel_order') {
+      body.reason = prompt('Cancellation reason') || '';
+      body.logisticsCancel = confirm('If a logistics order has been created, has the shipment been canceled from the logistics provider? (Confirm = Cancelled)');
+      if (!confirm('Are you sure you want to cancel ' + orderNo + '? Cannot be restored after cancellation.')) return;
+    } else if (action === 'refund_order') {
+      body.reason = prompt('Reason for refund') || '';
+      var amt = prompt('Refund amount (leave blank = full amount NT$' + (state.detail && state.detail.order ? state.detail.order.amount : '') + '）', '');
+      if (amt) body.amount = Number(amt) || 0;
+      if (!confirm('This action only changes the account status, please go to the backend of Green World for actual refund. Do you want to continue?')) return;
+    }
+
+    api('/admin/ship', {method: 'POST', body: body}).then(function(j){
+      toast('Completed:' + action + (j.message ? '｜' + j.message : ''), 'ok');
+      openDetail(orderNo);
+      loadOrders();
+      refreshRecent();
+    }).catch(function(e){ toast('Operation failed: ' + e.message, 'bad'); });
+  }
+
+  $('dClose').addEventListener('click', function(){
+    $('detailCard').classList.add('hide');
+  });
+
+  /* ---------------- ---------------- */
+  function renderGateways(){
+    var saleCard = '';
+    if (state.settings) {
+      var j = state.settings;
+      saleCard = '<div class="card gw"><h3>Global sales switch ' +
+        '<span class="tag ' + (j.isSaleOpen ? 'tag-ok' : 'tag-bad') + '">' + (j.isSaleOpen ? 'ON' : 'OFF') + '</span></h3>' +
+        '<div class="muted" style="font-size:13px">After closing, the checkout API will always return 503, and no order can be placed with any cash flow.</div>' +
+        '<div class="row"><span>External sales</span><label class="switch"><input type="checkbox" id="saleToggle"' + (j.isSaleOpen ? ' checked' : '') + '><span class="slider"></span></label></div></div>';
+    }
+
+    var cards = state.gateways.map(function(g){
+      var kindTag = g.kind === 'cross' ? '<span class="tag tag-warn">Cross-border</span>' : '<span class="tag tag-idle">domestic</span>';
+      var implTag = g.implemented ? '<span class="tag tag-ok">Implemented</span>' : '<span class="tag tag-bad">skeleton only</span>';
+      var modeSel = '<select data-mode="' + esc(g.id) + '" style="width:130px"' + (g.implemented ? '' : ' disabled') + '>' +
+        '<option value="test"' + (g.mode === 'test' ? ' selected' : '') + '>test test</option>' +
+        '<option value="live"' + (g.mode === 'live' ? ' selected' : '') + '>Official live</option></select>';
+      return '<div class="card gw">' +
+        '<h3>' + esc(g.name) + ' ' + kindTag + ' ' + implTag + '</h3>' +
+        '<div class="muted" style="font-size:12.5px">Subpayment: ' + esc((g.subs || []).join('/')) + ' Priority ' + esc(g.priority) + '</div>' +
+        '<div class="row"><span>open checkout</span><label class="switch"><input type="checkbox" data-open="' + esc(g.id) + '"' +
+          (g.open ? ' checked' : '') + (g.implemented ? '' : ' disabled') + '><span class="slider"></span></label></div>' +
+        '<div class="row"><span>ambient mode</span>' + modeSel + '</div>' +
+        (g.implemented ? '' : '<div class="muted" style="font-size:12.5px">Not yet activated: Merchant key and API implementation are missing, and activation will be blocked by 501.</div>') +
+      '</div>';
+    }).join('');
+
+    $('gwWrap').innerHTML = saleCard + cards;
+
+    var st = $('saleToggle');
+    if (st) st.addEventListener('change', function(){
+      api('/admin/settings', {method: 'POST', body: {isSaleOpen: st.checked}}).then(function(){
+        toast('The sales switch has been switched to ' + (st.checked ? 'On' : 'Off'), 'ok');
+        loadSettings();
+      }).catch(function(e){ toast('Switching failed:' + e.message, 'bad'); st.checked = !st.checked; });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('input[data-open]'), function(el){
+      el.addEventListener('change', function(){
+        var id = el.getAttribute('data-open');
+        var patch = {}; patch[id] = {open: el.checked};
+        api('/admin/settings', {method: 'POST', body: {gateways: patch}}).then(function(){
+          toast(('金流' + id + 'has') + (el.checked ? 'Open' : 'Close'), 'ok');
+          loadSettings();
+        }).catch(function(e){ toast('Switching failed: ' + e.message, 'bad'); el.checked = !el.checked; });
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('select[data-mode]'), function(el){
+      el.addEventListener('change', function(){
+        var id = el.getAttribute('data-mode');
+        var patch = {}; patch[id] = {mode: el.value};
+        if (el.value === 'live' && !confirm('Switching to formal mode will generate real payment orders, are you sure?')) { el.value = 'test'; return; }
+        api('/admin/settings', {method: 'POST', body: {gateways: patch}}).then(function(){
+          toast('金流 ' + id + ' mode changed to ' + el.value, 'ok');
+          loadSettings();
+        }).catch(function(e){ toast('Switching failed:' + e.message, 'bad'); });
+      });
+    });
+  }
+
+  /* ---------------- ---------------- */
+  function loadMaint(){
+    return api('/admin/maintenance').then(function(j){
+      var list = j.upcoming || [];
+      if (!list.length) {
+        $('maintWrap').innerHTML = '<div class="empty">There are currently no orders that have been picked up but not paid for.</div>';
+        return;
+      }
+      var rows = list.map(function(r){
+        return '<tr><td class="mono">' + esc(r.order_no) + '</td><td>' + statusTag(r.status) + '</td>' +
+               '<td class="muted">' + esc(r.gateway + ' / ' + r.sub_payment) + '</td>' +
+               '<td>' + esc(fmtTime(r.expire_at)) + '</td><td class="num">' + money(r.amount) + '</td></tr>';
+      }).join('');
+      $('maintWrap').innerHTML = '<div style="overflow:auto"><table><tr><th>Order number</th><th>state</th><th>gold flow</th><th>Payment deadline</th><th class="num">Amount</th></tr>' + rows + '</table></div>';
+    }).catch(function(e){
+      $('maintWrap').innerHTML = '<div class="empty">' + esc(e.message) + '</div>';
+    });
+  }
+
+  $('runMaintBtn').addEventListener('click', function(){
+    if (!confirm('Do you want to scan all orders that have been numbered and change overdue and unpaid orders to canceled?')) return;
+    api('/admin/maintenance', {method: 'POST', body: {}}).then(function(j){
+      toast('Executed: Cancel this time' + (j.expiredCount || 0) + 'pen', 'ok');
+      loadMaint(); loadOrders(); refreshRecent();
+    }).catch(function(e){ toast('Execution failed:' + e.message, 'bad'); });
+  });
+
+  /* ---------------- ---------------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
+    t.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      ['dash','orders','gateways','maint'].forEach(function(k){
+        var s = $('tab-' + k);
+        if (s) s.classList.toggle('hide', k !== t.getAttribute('data-tab'));
+      });
+      if (t.getAttribute('data-tab') === 'orders') loadOrders();
+      if (t.getAttribute('data-tab') === 'gateways') loadSettings();
+      if (t.getAttribute('data-tab') === 'maint') loadMaint();
+    });
+  });
+
+  $('queryBtn').addEventListener('click', function(){
+    loadOrders().then(refreshRecent).catch(function(e){ toast(e.message, 'bad'); });
+  });
+  $('refreshBtn').addEventListener('click', function(){
+    loadSettings().then(function(){
+      loadOrders(); loadMaint(); refreshRecent();
+      toast('refreshed', 'ok');
+    }).catch(function(e){ toast(e.message, 'bad'); });
+  });
+  $('fQ').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('queryBtn').click(); });
+
+  $('csvBtn').addEventListener('click', function(){
+    var q = [];
+    if ($('fStatus').value) q.push('status=' + encodeURIComponent($('fStatus').value));
+    if ($('fSince').value) q.push('since=' + encodeURIComponent($('fSince').value));
+    q.push('limit=' + encodeURIComponent($('fLimit').value || 100));
+    q.push('format=csv');
+    // CSV requires a token: use fetch to retrieve the blob and then download it to avoid stuffing the token into the URL
+    fetch(API + '/admin/orders?' + q.join('&'), {headers: {'x-admin-token': token}, cache: 'no-store'})
+      .then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.blob();
+      })
+      .then(function(blob){
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'orders-' + new Date().toISOString().slice(0,10) + '.csv';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+        toast('CSV downloaded', 'ok');
+      })
+      .catch(function(e){ toast('Export failed:' + e.message, 'bad'); });
+  });
+
+  // The search only filters the current page on the front end to avoid adding parameters on the back end.
+  $('fQ').addEventListener('input', function(){
+    var kw = this.value.trim().toLowerCase();
+    if (!kw) { renderOrders(state.orders); return; }
+    var filtered = state.orders.filter(function(o){
+      var r = {};
+      try { r = JSON.parse(o.receiver_json || '{}'); } catch (e) {}
+      return [o.orderNo, (o.receiver && o.receiver.name) || '', r.phone || '', o.addressText || '', o.storeId || '']
+        .join(' ').toLowerCase().indexOf(kw) >= 0;
+    });
+    renderOrders(filtered);
+    renderKpis(filtered);
+  });
+
+  /* ---------------- ---------------- */
+  if (token) {
+    boot();
+  } else {
+    $('gate').style.display = 'flex';
+    setTimeout(function(){ $('tokenInput').focus(); }, 100);
+  }
+})();
+</script>
+
+<!-- PA-ENTRY:START -->
+<script src="../../../_325_Susi_PMO_Cloudflare_WWW/The most complete AI instruction index in history/entry.js" data-atlas="../../../_325_Susi_PMO_Cloudflare_WWW/The most complete AI command index in history/ai-prompts.html" defer></script>
+<!-- PA-ENTRY:END -->
+
+
+</body>
+</html>

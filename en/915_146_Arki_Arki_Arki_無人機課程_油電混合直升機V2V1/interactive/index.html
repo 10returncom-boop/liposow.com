@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Playhouse | Arki Drone Course</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--primary:#0284c7;--accent:#38bdf8;--bg:#f8f9fc;--card:#fff;--text:#1a1a2e;--muted:#6b7280;--border:#e5e7eb;--radius:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+.header{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.header h1{font-size:1.3rem;display:flex;align-items:center;gap:.5rem}
+.lang-btn{background:rgba(255,255,255,.2);border:none;color:#fff;padding:.4rem .9rem;border-radius:20px;cursor:pointer;font-size:.85rem}
+.lang-btn:hover{background:rgba(255,255,255,.35)}
+.hero{text-align:center;padding:2.5rem 1rem 1.5rem;background:linear-gradient(180deg,rgba(0,0,0,.03),transparent)}
+.hero h2{font-size:1.6rem;color:var(--primary);margin-bottom:.5rem}
+.hero p{color:var(--muted);font-size:.95rem}
+.hero .site-badge{display:inline-block;background:var(--primary);color:#fff;padding:.3rem 1rem;border-radius:20px;font-size:.8rem;margin-bottom:.8rem}
+.main{flex:1;max-width:1000px;width:100%;margin:0 auto;padding:1rem 1rem 2rem}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem}
+.game-card{background:var(--card);border-radius:var(--radius);padding:1.5rem;text-decoration:none;color:var(--text);box-shadow:0 4px 16px rgba(0,0,0,.06);transition:.25s;position:relative;overflow:hidden;display:block}
+.game-card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.game-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.game-icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;margin-bottom:1rem}
+.game-num{position:absolute;top:1rem;right:1.2rem;font-size:2rem;font-weight:900;color:rgba(0,0,0,.06)}
+.game-title{font-size:1.1rem;font-weight:700;margin-bottom:.4rem;color:var(--text)}
+.game-desc{font-size:.85rem;color:var(--muted);line-height:1.5;margin-bottom:1rem}
+.game-arrow{color:var(--primary);font-size:.9rem;opacity:.7}
+.game-card:hover .game-arrow{opacity:1}
+.footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);background:var(--card)}
+.footer a{color:var(--primary);text-decoration:none}
+.back-link{display:inline-flex;align-items:center;gap:.4rem;color:#fff;text-decoration:none;font-size:.85rem;opacity:.9;margin-top:.3rem}
+.back-link:hover{opacity:1}
+@media(max-width:480px){.games-grid{grid-template-columns:1fr}.hero h2{font-size:1.3rem}.main{padding:1rem .8rem}}
+</style>
+<link rel="canonical" href="https://liposow.com/en/915_146_Arki_Arki_Arki_%E7%84%A1%E4%BA%BA%E6%A9%9F%E8%AA%B2%E7%A8%8B_%E6%B2%B9%E9%9B%BB%E6%B7%B7%E5%90%88%E7%9B%B4%E5%8D%87%E6%A9%9FV2V1/interactive/">
+<!-- LANGPAIR:S -->
+<link rel="alternate" hreflang="zh-Hant" href="https://liposow.com/915_146_Arki_Arki_Arki_%E7%84%A1%E4%BA%BA%E6%A9%9F%E8%AA%B2%E7%A8%8B_%E6%B2%B9%E9%9B%BB%E6%B7%B7%E5%90%88%E7%9B%B4%E5%8D%87%E6%A9%9FV2V1/interactive/">
+<link rel="alternate" hreflang="en" href="https://liposow.com/en/915_146_Arki_Arki_Arki_%E7%84%A1%E4%BA%BA%E6%A9%9F%E8%AA%B2%E7%A8%8B_%E6%B2%B9%E9%9B%BB%E6%B7%B7%E5%90%88%E7%9B%B4%E5%8D%87%E6%A9%9FV2V1/interactive/">
+<link rel="alternate" hreflang="x-default" href="https://liposow.com/915_146_Arki_Arki_Arki_%E7%84%A1%E4%BA%BA%E6%A9%9F%E8%AA%B2%E7%A8%8B_%E6%B2%B9%E9%9B%BB%E6%B7%B7%E5%90%88%E7%9B%B4%E5%8D%87%E6%A9%9FV2V1/interactive/">
+<!-- LANGPAIR:E -->
+<style id='lx-switch-css'>.lx-switch{display:inline-flex;align-items:center;align-self:center;flex:0 0 auto;order:9999;height:1.9em;margin-left:10px;padding-left:10px;border-left:1px solid rgba(128,128,128,.42);color:inherit;opacity:.82;font-family:inherit;font-size:14px;font-weight:inherit;letter-spacing:.1em;line-height:1;text-decoration:none;white-space:nowrap}.lx-switch:hover,.lx-switch:focus-visible{opacity:1}@media(max-width:640px){.lx-switch{margin-left:6px;padding-left:6px;font-size:12px}}header nav{min-width:0;flex-shrink:1}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="liposow-roundfont-link" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet"><style id="liposow-round-font">:root{--sans:"Huninn","jf-openhuninn","M PLUS Rounded 1c","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif!important;--serif:"Huninn","jf-openhuninn","Noto Serif TC","Songti TC",serif!important}body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,.btn,.nav-inner a,.header-cta,.header-lang,.brand,.footer-in a,.footer-in h4{font-family:"Huninn","jf-openhuninn","M PLUS Rounded 1c","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif!important}h1,h2,h3,h4{font-weight:700;letter-spacing:.01em}</style><style id="liposow-en-header-fit">html[lang="en"] .site-header .nav-inner{gap:8px}html[lang="en"] .site-header .brand{flex:0 0 auto}html[lang="en"] .site-header .brand .bt b{font-size:.88rem;line-height:1.15;white-space:nowrap}html[lang="en"] .main-nav{min-width:0;flex:1 1 auto;justify-content:flex-start;gap:0}html[lang="en"] .main-nav .nav-item>a{font-size:.72rem;padding:0 3px;white-space:nowrap;letter-spacing:-.01em}html[lang="en"] .main-nav .nav-item>a .caret{font-size:.55rem;margin-left:2px}html[lang="en"] .search-wrap .search-input{width:120px;font-size:.78rem}html[lang="en"] .header-cta{font-size:.8rem;padding:0 14px}@media(max-width:1200px){html[lang="en"] .main-nav .nav-item>a{font-size:.72rem}}</style><style id="liposow-en-zh-pill">.site-header .lx-switch{display:inline-flex;align-items:center;height:34px;padding:0 14px;margin-left:8px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green-700);font-weight:700;font-size:.82rem;text-decoration:none;white-space:nowrap;box-shadow:0 2px 8px rgba(27,42,35,.06);flex:0 0 auto}.site-header .lx-switch:hover{background:#EEF5F1;border-color:var(--green-600)}.footer-search{max-width:560px;margin:0 auto 24px;padding:0 22px;width:100%}.footer-search .search-wrap{display:flex!important;position:relative;margin:0}.footer-search .search-input{width:100%;background:rgba(255,255,255,.96);border-color:rgba(255,255,255,.35)}.footer-search .search-results{left:0;right:auto}</style></head>
+<body>
+
+
+
+
+
+
+<header class="header">
+<!-- LANGSW:S --><a class="lx-switch" href="../../../915_146_Arki_Arki_Arki_無人機課程_油電混合直升機V2V1/interactive/index.html" hreflang="zh-Hant" lang="zh-Hant" aria-label="切換為中文" title="切換為中文">中文</a><!-- LANGSW:E -->
+
+
+
+  <div>
+    <h1><i class="fas fa-gamepad"></i> <span data-zh="Interactive game hall" data-en="Interactive Arcade">Interactive game hall</span></h1>
+    <a href="../../index.html" class="back-link"><i class="fas fa-arrow-left"></i> <span data-zh="Return to website homepage" data-en="Back to Home">Return to website homepage</span></a>
+  </div>
+  <button class="lang-btn" onclick="toggleLang()">EN</button>
+
+
+</header>
+<div class="hero">
+  <span class="site-badge">Arki Drone Course</span>
+  <h2 data-zh="10 interactive experiences waiting for you to explore" data-en="10 Interactive Experiences Await You">10 interactive experiences waiting for you to explore</h2>
+  <p data-zh="Learn more about "Arki Drone Course" through gamification" data-en="Explore "Arki Drone Course" through gamified experiences">Learn more about "Arki Drone Course" through gamification</p>
+</div>
+<main class="main">
+  <div class="games-grid">
+    
+        <a href="index.html" class="game-card">
+          <div class="game-icon"><i class="fas fa-brain"></i></div>
+          <div class="game-num">01</div>
+          <h3 class="game-title" data-zh="Subject knowledge quiz" data-en="Theme Quiz">Subject knowledge quiz</h3>
+          <p class="game-desc">Test your knowledge of the topic</p>
+          <div class="game-arrow"><i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="index.html" class="game-card">
+          <div class="game-icon"><i class="fas fa-clone"></i></div>
+          <div class="game-num">02</div>
+          <h3 class="game-title" data-zh="Flop memory game" data-en="Memory Match">Flop memory game</h3>
+          <p class="game-desc">Flop matching, training memory</p>
+          <div class="game-arrow"><i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="index.html" class="game-card">
+          <div class="game-icon"><i class="fas fa-stream"></i></div>
+          <div class="game-num">03</div>
+          <h3 class="game-title" data-zh="Interactive timeline" data-en="Interactive Timeline">Interactive timeline</h3>
+          <p class="game-desc"></p>
+          <div class="game-arrow"><i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="index.html" class="game-card">
+          <div class="game-icon"><i class="fas fa-book-open"></i></div>
+          <div class="game-num">04</div>
+          <h3 class="game-title" data-zh="scrolling animated narrative" data-en="Scroll Story">scrolling animated narrative</h3>
+          <p class="game-desc">Scroll-triggered story experience</p>
+          <div class="game-arrow"><i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="index.html" class="game-card">
+          <div class="game-icon"><i class="fas fa-map-marked-alt"></i></div>
+          <div class="game-num">05</div>
+          <h3 class="game-title" data-zh="Click to explore hot spots" data-en="Explore Hotspots"></h3>
+          <p class="game-desc"></p>
+          <div class="game-arrow"><i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="index.html" class="game-card">
+          <div class="game-icon"><i class="fas fa-puzzle-piece"></i></div>
+          <div class="game-num">06</div>
+          <h3 class="game-title" data-zh="sliding jigsaw puzzle" data-en="Sliding Puzzle">sliding jigsaw puzzle</h3>
+          <p class="game-desc">3x3 sliding puzzle challenge</p>
+          <div class="game-arrow"><i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="index.html" class="game-card">
+          <div class="game-icon"><i class="fas fa-comments"></i></div>
+          <div class="game-num">07</div>
+          <h3 class="game-title" data-zh="Character dialogue simulator" data-en="Dialogue Simulator">Character dialogue simulator</h3>
+          <p class="game-desc">Interactive dialogue with theme characters</p>
+          <div class="game-arrow"><i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="index.html" class="game-card">
+          <div class="game-icon"><i class="fas fa-dice"></i></div>
+          <div class="game-num">08</div>
+          <h3 class="game-title" data-zh="Randomly sign poems and draw" data-en="Fortune Drawing">Randomly sign poems and draw</h3>
+          <p class="game-desc">Extract famous quotes and signed poems related to the topic</p>
+          <div class="game-arrow"><i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="index.html" class="game-card">
+          <div class="game-icon"><i class="fas fa-layer-group"></i></div>
+          <div class="game-num">09</div>
+          <h3 class="game-title" data-zh="Knowledge card flip" data-en="Flashcards">Knowledge card flip</h3>
+          <p class="game-desc">Flip the cards to learn knowledge</p>
+          <div class="game-arrow"><i class="fas fa-arrow-right"></i></div>
+        </a>
+        <a href="index.html" class="game-card">
+          <div class="game-icon"><i class="fas fa-key"></i></div>
+          <div class="game-num">10</div>
+          <h3 class="game-title" data-zh="Puzzle game" data-en="Puzzle Quest">Puzzle game</h3>
+          <p class="game-desc">Three-level puzzle challenge</p>
+          <div class="game-arrow"><i class="fas fa-arrow-right"></i></div>
+        </a>
+  </div>
+</main>
+<footer class="footer">
+  Planning/Design/Development/Marketing:<a href="../../about.html">Zhang Shuxin</a>
+  <div class="footer-search"><div class="search-wrap"><input class="search-input" type="search" placeholder="Search site…" autocomplete="off" aria-label="Site search"><div class="search-results" hidden></div></div></div>
+</footer>
+<script>
+let lang='zh';
+function toggleLang(){
+  lang=lang==='zh'?'en':'zh';
+  document.querySelectorAll('[data-zh]').forEach(el=>{
+    el.textContent=lang==='zh'?el.dataset.zh:el.dataset.en;
+  });
+  document.querySelector('.lang-btn').textContent=lang==='zh'?'EN':'zhong';
+}
+</script>
+
+<!-- PA-ENTRY:START -->
+<script src="../../../../_325_Susi_PMO_Cloudflare_WWW/The most complete AI instruction index in history/entry.js" data-atlas="../../../../_325_Susi_PMO_Cloudflare_WWW/The most complete AI command index in history/ai-prompts.html" defer></script>
+<!-- PA-ENTRY:END -->
+
+
+</body>
+</html>
