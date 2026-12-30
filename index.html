@@ -12,7 +12,7 @@
 <meta property="og:title" content="農飛飛 liposow.com｜農業遇上無人機，把辛苦交給我們～">
 <meta property="og:description" content="農飛飛 liposow.com ｜專注於農業與無人機知識應用網站，把無人機技術與農業生產產業鏈整合，讓科技幫助農業走入生活">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:image" content="https://liposow.com/assets/img/og-image.png?v=2">
+<meta property="og:image" content="https://liposow.com/assets/img/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="農飛飛 LipoSow｜農業遇上無人機，把辛苦交給我們～">
@@ -20,7 +20,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="icon" href="assets/img/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=20261229t">
+<link rel="stylesheet" href="assets/css/style.css?v=20261231a">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+TC:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "農飛飛 LipoSow", "url": "https://liposow.com", "inLanguage": "zh-Hant", "publisher": {"@type": "Organization", "name": "農飛飛", "url": "https://liposow.com"}}</script>
@@ -34,7 +34,9 @@
 .hero.hero-bleed .lede{color:#FFFFFF;font-size:1.06rem;line-height:1.8;max-width:52ch;
   text-shadow:0 1px 3px rgba(0,10,6,.95),0 3px 14px rgba(0,14,9,.85)}
 .hero.hero-bleed .cta-row{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
-.hero-neon{margin:.5rem 0 1rem;font-size:clamp(36px,6.6vw,92px);line-height:1.06;letter-spacing:.02em;font-weight:800}
+.hero-neon{margin:.5rem 0 1rem;font-size:clamp(36px,6.6vw,92px);line-height:1.06;letter-spacing:.02em;font-weight:800;white-space:nowrap/*20261230 大標一律不斷行*/}
+/* 20261230 小飛出行字縮小（只縮後半段 .hw，「農飛飛」維持原尺寸） */
+.hero-neon .hw{font-size:.72em;letter-spacing:0;vertical-align:baseline}
 .hero-neon .nr{display:inline-block;color:#FFFFFF;-webkit-text-stroke:0;
   animation:nrRipple 3.8s ease-in-out infinite;animation-delay:calc(var(--i) * .16s);
   text-shadow:0 1px 0 rgba(0,0,0,.95),0 2px 0 rgba(0,0,0,.95),0 3px 0 rgba(0,0,0,.95),0 4px 0 rgba(0,0,0,.9),0 5px 0 rgba(0,0,0,.85),0 8px 14px rgba(0,0,0,.55)}
@@ -47,11 +49,36 @@
 @media (max-width:760px){
   .hero.hero-bleed{min-height:clamp(460px,80vh,660px)!important;align-items:flex-end!important;background:url("img/hero-terrace.webp?v=20261229n") center 38%/cover no-repeat!important}
   .hero.hero-bleed .hero-in{padding:56px 18px 44px!important}
-  .hero-neon{font-size:clamp(34px,10.5vw,52px)}
+  .hero-neon{font-size:clamp(32px,9vw,48px)!important;letter-spacing:0;white-space:nowrap}
+  .hero-neon .hw{font-size:.7em}
+  .hero.hero-bleed .hero-copy{max-width:100%}
 }
 @media (prefers-reduced-motion:reduce){.hero-neon .nr{animation:none}}
+/* 20261231 手機 hero 文字同步縮小（桌機不動） */
+@media (max-width:760px){
+  .hero.hero-bleed .hero-neon{font-size:clamp(26px,7.4vw,34px)!important}
+  .hero.hero-bleed .hero-neon .hw{font-size:.74em!important}
+  .hero.hero-bleed .eyebrow{font-size:.72rem!important;letter-spacing:.1em!important}
+  .hero.hero-bleed .lede{font-size:.95rem!important;line-height:1.75!important}
+}
+
 </style>
-<style id="liposow-lang-pill">.header-lang{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 18px;margin-left:auto;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green-700);font-weight:700;font-size:.9rem;text-decoration:none;box-shadow:0 2px 8px rgba(27,42,35,.06);transition:.2s}.header-lang:hover{background:var(--green-50,#EEF5F1);border-color:var(--green-600);transform:translateY(-1px)}.header-lang .globe{font-size:1rem;line-height:1}.footer-search{max-width:560px;margin:0 auto 24px;padding:0 22px;width:100%}.footer-search .search-wrap{display:flex!important;position:relative;margin:0}.footer-search .search-input{width:100%;background:rgba(255,255,255,.96);border-color:rgba(255,255,255,.35)}.footer-search .search-results{left:0;right:auto}@media(max-width:760px){.header-lang{margin-left:auto;height:32px;padding:0 10px;font-size:.78rem}.header-lang .globe{font-size:.9rem}.site-header .brand,.site-header .brand span{white-space:nowrap}.site-header .brand{font-size:1rem}}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="liposow-roundfont-link" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet"><style id="liposow-round-font">:root{--sans:"Huninn","jf-openhuninn","M PLUS Rounded 1c","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif!important;--serif:"Huninn","jf-openhuninn","Noto Serif TC","Songti TC",serif!important}body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,.btn,.nav-inner a,.header-cta,.header-lang,.brand,.footer-in a,.footer-in h4{font-family:"Huninn","jf-openhuninn","M PLUS Rounded 1c","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif!important}h1,h2,h3,h4{font-weight:700;letter-spacing:.01em}</style></head>
+<style id="liposow-lang-pill">.header-lang{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 18px;margin-left:auto;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green-700);font-weight:700;font-size:.9rem;text-decoration:none;box-shadow:0 2px 8px rgba(27,42,35,.06);transition:.2s}.header-lang:hover{background:var(--green-50,#EEF5F1);border-color:var(--green-600);transform:translateY(-1px)}.header-lang .globe{font-size:1rem;line-height:1}.footer-search{max-width:560px;margin:0 auto 24px;padding:0 22px;width:100%}.footer-search .search-wrap{display:flex!important;position:relative;margin:0}.footer-search .search-input{width:100%;background:rgba(255,255,255,.96);border-color:rgba(255,255,255,.35)}.footer-search .search-results{left:0;right:auto}@media(max-width:760px){.header-lang{margin-left:auto;height:32px;padding:0 10px;font-size:.78rem}.header-lang .globe{font-size:.9rem}.site-header .brand,.site-header .brand span{white-space:nowrap}.site-header .brand{font-size:1rem}}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="liposow-roundfont-link" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet"><style id="liposow-round-font">:root{--sans:"Huninn","jf-openhuninn","M PLUS Rounded 1c","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif!important;--serif:"Huninn","jf-openhuninn","Noto Serif TC","Songti TC",serif!important}body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,.btn,.nav-inner a,.header-cta,.header-lang,.brand,.footer-in a,.footer-in h4{font-family:"Huninn","jf-openhuninn","M PLUS Rounded 1c","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif!important}h1,h2,h3,h4{font-weight:700;letter-spacing:.01em}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-tc-webfont@1.0.0/style.css">
+
+<style id="liposow-hw-font">
+/* 20261229 圓體：農飛飛＝白色（沿用 style.css），小飛出行＝黃白漸層 */
+.hero.hero-bleed .hero-neon .hw,
+.hero.hero-bleed .hero-neon .nr.hw{
+  font-family:inherit!important;font-weight:800!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;
+  background-color:transparent!important;
+  background-image:linear-gradient(180deg,#FFFFFF 0%,#FFF9DF 18%,#FFE9A6 52%,#FFD25C 84%,#FFB300 100%)!important;
+  background-repeat:no-repeat!important;background-size:100% 100%!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  text-shadow:none!important;-webkit-text-stroke:0!important;
+  filter:drop-shadow(0 3px 1px rgba(0,0,0,.9)) drop-shadow(0 9px 12px rgba(0,0,0,.45))!important}
+</style>
+</head>
 <body>
 <header class="site-header" id="siteHeader">
   <div class="nav-inner">
@@ -74,7 +101,7 @@
 <div class="hero hero-bleed"><div class="hero-in">
   <div class="hero-copy">
     <span class="eyebrow">從田間到天空</span>
-    <h1 class="hero-neon" aria-label="農飛飛~小飛出行"><span class="nr" style="--i:0">農</span><span class="nr" style="--i:1">飛</span><span class="nr" style="--i:2">飛</span><span class="nr nr-sep" style="--i:3">~</span><span class="nr" style="--i:4">小</span><span class="nr" style="--i:5">飛</span><span class="nr" style="--i:6">出</span><span class="nr" style="--i:7">行</span></h1>
+    <h1 class="hero-neon" aria-label="農飛飛~小飛出行"><span class="nr" style="--i:0">農</span><span class="nr" style="--i:1">飛</span><span class="nr" style="--i:2">飛</span><span class="nr nr-sep" style="--i:3">~</span><span class="nr hw" style="--i:4">小</span><span class="nr hw" style="--i:5">飛</span><span class="nr hw" style="--i:6">出</span><span class="nr hw" style="--i:7">行</span></h1>
     <p class="lede">代噴、考照、空拍測繪，交給小飛出行<br>技術、產業鏈與法規，知識庫用大白話</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="services.html">小飛代出行</a>
@@ -268,7 +295,10 @@
 </footer>
 <script src="assets/js/lead.js?v=20261220a"></script>
 <script src="assets/js/site.js?v=20261214a"></script>
+<!-- 20261230 依業主要求移除 shop 浮動入口（手機／電腦版皆不顯示）：
 <a id="skShopEntry" href="https://liposow.com/shop/#/" target="_blank" rel="noopener" aria-label="shop 線上商店" style="position:fixed;left:18px;bottom:18px;z-index:9999;width:48px;height:48px;box-sizing:border-box;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.30) 0%,rgba(255,255,255,0) 45%),linear-gradient(160deg,#5a5d64 0%,#34363b 45%,#141416 100%);color:#fff;font:800 12px/1 -apple-system,'Segoe UI',system-ui,'Noto Sans TC',sans-serif;letter-spacing:.02em;text-transform:lowercase;text-decoration:none;box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.25),inset 0 -4px 7px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent">shop</a><style>#skShopEntry{transition:transform .16s ease,box-shadow .16s ease}#skShopEntry:hover{transform:scale(1.08)}#skShopEntry:active{transform:scale(.94)}@media(max-width:520px){#skShopEntry{left:12px;bottom:12px;width:44px;height:44px;font-size:11px}}</style>
+-->
+
 <style>@media print{#skShopEntry{display:none!important}}@media (max-width:520px){#skShopEntry{right:12px;top:50%;transform:translateY(-50%);padding:9px 13px;font-size:13px}}</style>
 
 <!-- PA-ENTRY:START -->

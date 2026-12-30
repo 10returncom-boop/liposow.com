@@ -693,3 +693,26 @@ a[href*="/shop/"],a[href$="/shop"],[href*="shop/index.html"]{display:none!import
 .site-header .main-nav #nv-cert>a,.site-header .main-nav #nv-blog>a,.site-header .main-nav #nv-service>a{
   border:0!important;border-bottom:0!important;border-radius:999px!important;
   box-shadow:0 6px 14px rgba(0,0,0,.42),0 2px 4px rgba(0,0,0,.26)!important}
+
+/* ===== 20261230 字級放大防破版（可整段刪除回溯） =====
+   原則：可縮的是空白，不是文字。文字 block 不 shrink、外框才讓位。 */
+@media (max-width:900px){
+  .site-header .nav-inner{flex-wrap:nowrap;min-width:0}
+  .site-header .brand{flex:1 1 auto;min-width:0}
+  .site-header .brand .bt{min-width:0;overflow:hidden}
+  .site-header .brand .bt b,
+  .site-header .brand .bt .dom{display:block;max-width:100%;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .site-header .nav-inner>.hamburger{flex:0 0 auto}
+  .site-header .nav-inner>.header-lang{flex:0 0 auto;white-space:nowrap;order:9999;margin-left:auto}
+  .wrap,.hero-in,.hero-inner,.container,.sec-head{min-width:0}
+  h1,h2,h3,h4,p,li,td,th,a,blockquote,.lead{overflow-wrap:anywhere}
+  img,video,iframe{max-width:100%;height:auto}
+  .tbl-scroll,.table-scroll,.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+
+/* 20261230-b：手機極窄時收起網域小字，讓品牌名優先完整顯示 */
+@media (max-width:560px){
+  .site-header .brand .bt .dom{display:none}
+  .site-header .brand{padding:4px 10px 4px 6px}
+}
