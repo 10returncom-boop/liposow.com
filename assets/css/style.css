@@ -596,3 +596,31 @@ caption{caption-side:bottom;font-size:.78rem;color:var(--faint);padding:8px;text
   background:linear-gradient(180deg,#8CC4C4 0%,#579697 55%,#407172 100%);
   border:1px solid rgba(0,0,0,.18);border-bottom:3px solid rgba(0,0,0,.42);
   box-shadow:0 6px 14px rgba(0,0,0,.42),0 2px 4px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.22)}
+
+/* 20261231-b：品牌字「農飛飛」改回白色（膠囊貼合寬度保留；三顆導覽膠囊維持金色漸層） */
+.site-header .brand .bt b,
+body .site-header .brand .bt b{
+  background:none!important;background-image:none!important;
+  -webkit-background-clip:border-box!important;background-clip:border-box!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  filter:none!important;text-shadow:0 1px 2px rgba(0,20,14,.55)!important}
+.site-header .brand:hover .bt b,
+body .site-header .brand:hover .bt b{color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+/* 20261231-c：手機漢堡鈕只留三條線、不要外框（桌機不影響） */
+.site-header .nav-inner>.hamburger,
+body .site-header .hamburger{
+  background:none!important;background-color:transparent!important;
+  border:0!important;box-shadow:none!important;outline:0!important;
+  border-radius:0!important;width:44px!important;height:44px!important;
+  display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:5px!important;padding:0!important}
+.site-header .nav-inner>.hamburger span,
+body .site-header .hamburger span{
+  display:block!important;width:24px!important;height:2px!important;margin:0!important;
+  background:#12352c!important;border-radius:2px!important;box-shadow:none!important}
+
+/* 20261231-c2：漢堡鈕只在手機（≤600px）出現，桌機維持隱藏 */
+@media (min-width:601px){
+  body .site-header .hamburger,.site-header .nav-inner>.hamburger{display:none!important}
+}
